@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FCA – Štúdium na skúšku</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<style>
+:root{--bg:#0f1117;--surface:#1a1d27;--surface2:#252836;--accent:#7c6af7;--accent2:#5eead4;--accent3:#f59e0b;--text:#e2e8f0;--muted:#8b9cb0;--border:#2d3748;--danger:#f87171;--success:#4ade80;--explain:#1a2a1a;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;display:flex;min-height:100vh;}
+#sidebar{width:270px;min-width:270px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;}
+#sidebar h1{font-size:1rem;font-weight:700;padding:1.2rem 1rem 0.5rem;color:var(--accent);letter-spacing:.05em;}
+#sidebar p.sub{font-size:.7rem;color:var(--muted);padding:0 1rem 1rem;border-bottom:1px solid var(--border);}
+.nav-btn{display:block;width:100%;text-align:left;padding:.7rem 1rem;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.82rem;transition:all .15s;border-left:3px solid transparent;}
+.nav-btn:hover{color:var(--text);background:var(--surface2);}
+.nav-btn.active{color:var(--accent);border-left-color:var(--accent);background:var(--surface2);font-weight:600;}
+.nav-btn .num{display:inline-block;width:1.4em;color:var(--accent2);font-weight:700;}
+#mode-bar{padding:.5rem;display:flex;gap:.4rem;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.mode-btn{flex:1;padding:.4rem .2rem;border:1px solid var(--border);border-radius:6px;background:var(--surface2);color:var(--muted);cursor:pointer;font-size:.72rem;transition:all .15s;}
+.mode-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+#main{flex:1;overflow-y:auto;padding:2rem;}
+.section{display:none;}
+.section.active{display:block;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:1.2rem;}
+.card h2{font-size:1.1rem;color:var(--accent2);margin-bottom:.8rem;}
+.card h3{font-size:.95rem;color:var(--accent3);margin:1rem 0 .5rem;}
+.card p,.card li{font-size:.9rem;line-height:1.7;color:#cbd5e1;margin-bottom:.4rem;}
+.card ul{padding-left:1.2rem;}
+.formula-box{background:var(--surface2);border-left:3px solid var(--accent);border-radius:6px;padding:.8rem 1rem;margin:.6rem 0;overflow-x:auto;}
+.formula-label{font-size:.7rem;color:var(--muted);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em;}
+table{border-collapse:collapse;font-size:.82rem;margin:.6rem 0;}
+th,td{border:1px solid var(--border);padding:.35rem .7rem;text-align:center;}
+th{background:var(--surface2);color:var(--accent2);}
+td.mark{background:#7c6af722;color:var(--accent);font-weight:700;}
+pre{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;font-size:.82rem;overflow-x:auto;color:var(--accent2);font-family:'Cascadia Code','Consolas',monospace;margin:.6rem 0;}
+.badge{display:inline-block;padding:.15rem .5rem;border-radius:20px;font-size:.7rem;font-weight:700;margin:.1rem;}
+.badge-purple{background:#7c6af733;color:var(--accent);}
+.badge-teal{background:#5eead433;color:var(--accent2);}
+.badge-amber{background:#f59e0b33;color:var(--accent3);}
+.badge-red{background:#f8717133;color:var(--danger);}
+.tag-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem;}
+.def-term{color:var(--accent3);font-weight:600;}
+
+/* VIEW TOGGLE */
+.view-toggle{display:flex;gap:.5rem;margin-bottom:1rem;}
+.view-btn{padding:.35rem 1rem;border-radius:20px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;font-size:.78rem;transition:all .15s;}
+.view-btn.active{background:var(--accent2);color:#0f1117;border-color:var(--accent2);font-weight:700;}
+.explain-view{display:none;}
+
+/* EXPLAIN CARDS */
+.explain-card{background:var(--explain);border:1px solid #2d4a2d;border-radius:12px;padding:1.4rem;margin-bottom:1.2rem;}
+.explain-card h2{font-size:1.1rem;color:#86efac;margin-bottom:.8rem;}
+.explain-card h3{font-size:.95rem;color:#fcd34d;margin:1rem 0 .5rem;}
+.explain-card p,.explain-card li{font-size:.92rem;line-height:1.8;color:#d1fae5;margin-bottom:.5rem;}
+.explain-card ul,.explain-card ol{padding-left:1.4rem;}
+.explain-card .analogy{background:#0d2a0d;border-left:3px solid #4ade80;border-radius:6px;padding:.8rem 1rem;margin:.6rem 0;font-size:.88rem;color:#bbf7d0;}
+.explain-card .example-box{background:#1a2500;border:1px solid #3a5000;border-radius:8px;padding:.8rem 1rem;margin:.6rem 0;}
+.explain-card .example-box p{color:#d9f99d;font-size:.85rem;}
+.explain-card .key-point{background:#2a1a00;border-left:3px solid var(--accent3);border-radius:6px;padding:.7rem 1rem;margin:.5rem 0;font-size:.88rem;color:#fde68a;}
+.explain-card .warning{background:#2a0000;border-left:3px solid var(--danger);border-radius:6px;padding:.7rem 1rem;margin:.5rem 0;font-size:.88rem;color:#fca5a5;}
+
+/* FLASHCARD */
+#flashcard-mode{display:none;}
+#flashcard-mode.active{display:flex;flex-direction:column;align-items:center;padding:2rem;}
+.fc-container{perspective:1000px;width:100%;max-width:700px;height:340px;cursor:pointer;}
+.fc-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s;border-radius:16px;}
+.fc-inner.flipped{transform:rotateY(180deg);}
+.fc-front,.fc-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:16px;padding:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.fc-front{background:var(--surface);border:2px solid var(--accent);}
+.fc-back{background:var(--surface2);border:2px solid var(--accent2);transform:rotateY(180deg);}
+.fc-front h3{font-size:1rem;color:var(--muted);margin-bottom:.5rem;}
+.fc-front p{font-size:1.15rem;color:var(--text);font-weight:600;}
+.fc-back{overflow-y:auto;font-size:.88rem;line-height:1.6;color:var(--text);}
+.fc-nav{display:flex;gap:1rem;margin-top:1.5rem;align-items:center;}
+.fc-nav button{padding:.5rem 1.5rem;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);cursor:pointer;font-size:.9rem;transition:all .15s;}
+.fc-nav button:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.fc-counter{color:var(--muted);font-size:.85rem;}
+.fc-topic{color:var(--accent3);font-size:.75rem;margin-bottom:.8rem;text-transform:uppercase;}
+.fc-hint{color:var(--muted);font-size:.75rem;margin-top:1rem;}
+#fc-filter{padding:0 0 1rem;display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;max-width:700px;}
+#fc-filter button{padding:.3rem .8rem;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-size:.75rem;}
+#fc-filter button.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* QUIZ */
+#quiz-mode{display:none;}
+#quiz-mode.active{display:block;padding:2rem;max-width:760px;}
+.quiz-q{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:1rem;}
+.quiz-q p.question{font-size:1rem;margin-bottom:1rem;color:var(--text);}
+.quiz-opt{display:block;width:100%;text-align:left;padding:.6rem 1rem;margin:.3rem 0;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;font-size:.88rem;transition:all .15s;}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent);}
+.quiz-opt.correct{background:#4ade8022;border-color:var(--success);color:var(--success);}
+.quiz-opt.wrong{background:#f8717122;border-color:var(--danger);color:var(--danger);}
+.quiz-feedback{font-size:.82rem;color:var(--muted);margin-top:.5rem;display:none;padding:.5rem;border-radius:6px;background:var(--surface2);}
+.quiz-feedback.show{display:block;}
+#quiz-score{font-size:1.1rem;font-weight:700;color:var(--accent2);margin-bottom:1rem;}
+#quiz-restart{padding:.6rem 1.5rem;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:.9rem;}
+
+/* ===== HAMBURGER ===== */
+#menu-btn{display:none;position:fixed;top:.7rem;left:.7rem;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.45rem .6rem;cursor:pointer;font-size:1.2rem;line-height:1;color:var(--text);}
+#overlay{display:none;position:fixed;inset:0;background:#00000088;z-index:99;}
+#overlay.visible{display:block;}
+#sidebar-close{display:none;position:absolute;top:.7rem;right:.7rem;background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;line-height:1;padding:.2rem;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  body{flex-direction:column;}
+  #menu-btn{display:block;}
+  #sidebar-close{display:block;}
+  #sidebar{
+    position:fixed;left:-280px;top:0;z-index:100;
+    width:270px;height:100vh;
+    transition:left .25s ease;
+    box-shadow:4px 0 20px #0009;
+  }
+  #sidebar.open{left:0;}
+  #main{padding:1rem;padding-top:3.5rem;}
+  #flashcard-mode.active{padding:1rem;padding-top:3.5rem;}
+  #quiz-mode.active{padding:1rem;padding-top:3.5rem;max-width:100%;}
+  .fc-container{height:auto;min-height:260px;}
+  .fc-front,.fc-back{position:relative;min-height:260px;backface-visibility:hidden;}
+  .fc-front p{font-size:1rem;}
+  .fc-nav{flex-wrap:wrap;justify-content:center;gap:.5rem;}
+  .fc-nav button{padding:.4rem 1rem;font-size:.82rem;}
+  .card{padding:1rem;}
+  .explain-card{padding:1rem;}
+  table{font-size:.75rem;display:block;overflow-x:auto;white-space:nowrap;}
+  .formula-box{padding:.6rem .7rem;}
+  .view-toggle{flex-wrap:wrap;}
+  .view-btn{font-size:.72rem;padding:.3rem .7rem;}
+  .badge{font-size:.65rem;}
+  pre{font-size:.75rem;}
+}
+
+@media(max-width:480px){
+  #main{padding:.7rem;padding-top:3.2rem;}
+  .card h2,.explain-card h2{font-size:1rem;}
+  .card h3,.explain-card h3{font-size:.88rem;}
+  .card p,.card li,.explain-card p,.explain-card li{font-size:.85rem;}
+  .explain-card .analogy,.explain-card .key-point,.explain-card .warning,.explain-card .example-box{font-size:.82rem;padding:.6rem .75rem;}
+  .fc-container{min-height:220px;}
+  .fc-front,.fc-back{min-height:220px;padding:1.2rem;}
+  .quiz-opt{font-size:.82rem;padding:.5rem .8rem;}
+}
+</style>
+</head>
+<body>
+<button id="menu-btn" onclick="openSidebar()">☰</button>
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<nav id="sidebar">
+  <button id="sidebar-close" onclick="closeSidebar()">✕</button>
+  <h1>FCA – Skúška</h1>
+  <p class="sub">Formal Concept Analysis</p>
+  <div id="mode-bar">
+    <button class="mode-btn active" onclick="setMode('learn')">📖 Učenie</button>
+    <button class="mode-btn" onclick="setMode('flash')">🃏 Kartičky</button>
+    <button class="mode-btn" onclick="setMode('quiz')">✏️ Quiz</button>
+  </div>
+  <button class="nav-btn active" onclick="showSection(0,this)"><span class="num">1</span>Základné pojmy</button>
+  <button class="nav-btn" onclick="showSection(1,this)"><span class="num">2</span>Základné algoritmy</button>
+  <button class="nav-btn" onclick="showSection(2,this)"><span class="num">3</span>Faktorizácia kontextu</button>
+  <button class="nav-btn" onclick="showSection(3,this)"><span class="num">4</span>Viac hodnotový kontext</button>
+  <button class="nav-btn" onclick="showSection(4,this)"><span class="num">5</span>Obojstranné Fuzzy FCA</button>
+  <button class="nav-btn" onclick="showSection(5,this)"><span class="num">6</span>Putá medzi kontextami</button>
+  <button class="nav-btn" onclick="showSection(6,this)"><span class="num">7</span>Bene/Rigor + Direktný súčin</button>
+</nav>
+
+<main id="main">
+
+<!-- ===== SECTION 0 ===== -->
+<div class="section active" id="sec-0">
+  <div class="view-toggle">
+    <button class="view-btn active" onclick="toggleView(0,'formula',this)">📐 Vzorce</button>
+    <button class="view-btn" onclick="toggleView(0,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+  </div>
+
+  <div class="formula-view" id="fv-0">
+    <div class="card">
+      <div class="tag-row"><span class="badge badge-purple">FCA</span><span class="badge badge-teal">Rudolf Wille 1980</span></div>
+      <h2>Formálny kontext</h2>
+      <p>Trojica $(B, A, R)$: $B$ – objekty, $A$ – atribúty, $R \subseteq B \times A$</p>
+      <div class="formula-box">
+        <table>
+          <tr><th></th><th>I</th><th>M</th><th>F</th><th>CH</th><th>B</th></tr>
+          <tr><td>a</td><td class="mark">×</td><td class="mark">×</td><td></td><td></td><td></td></tr>
+          <tr><td>b</td><td></td><td class="mark">×</td><td class="mark">×</td><td></td><td></td></tr>
+          <tr><td>c</td><td></td><td></td><td class="mark">×</td><td class="mark">×</td><td class="mark">×</td></tr>
+          <tr><td>d</td><td class="mark">×</td><td class="mark">×</td><td class="mark">×</td><td class="mark">×</td><td class="mark">×</td></tr>
+          <tr><td>e</td><td></td><td class="mark">×</td><td class="mark">×</td><td class="mark">×</td><td class="mark">×</td></tr>
+          <tr><td>g</td><td class="mark">×</td><td class="mark">×</td><td class="mark">×</td><td></td><td></td></tr>
+          <tr><td>h</td><td class="mark">×</td><td></td><td></td><td class="mark">×</td><td class="mark">×</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Concept-Forming Operátory</h2>
+      <div class="formula-box">
+        <div class="formula-label">Up-arrow</div>
+        $$\uparrow(X) = \{a \in A \mid \forall b \in X: (b,a) \in R\}$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Down-arrow</div>
+        $$\downarrow(Y) = \{b \in B \mid \forall a \in Y: (b,a) \in R\}$$
+      </div>
+    </div>
+    <div class="card">
+      <h2>Galois Konexia</h2>
+      <div class="formula-box">
+        $$(\forall X\subseteq B)(\forall Y\subseteq A):\quad X\subseteq\downarrow(Y)\iff Y\subseteq\uparrow(X)$$
+      </div>
+      <h3>Všeobecná definícia</h3>
+      <div class="formula-box">
+        $$p_1\leq p_2\Rightarrow\varphi(p_1)\geq\varphi(p_2)\quad\text{(anti-monotónna)}$$
+        $$p\leq\psi(\varphi(p))\quad\&\quad q\leq\varphi(\psi(q))$$
+        $$(\forall p,q):\quad p\leq\psi(q)\iff q\leq\varphi(p)$$
+      </div>
+    </div>
+    <div class="card">
+      <h2>Uzáverový operátor</h2>
+      <div class="formula-box">
+        $$\text{cl}=\downarrow\circ\uparrow\quad\text{(alebo }\uparrow\circ\downarrow\text{)}$$
+        $$1.\;X\subseteq\text{cl}(X)\quad 2.\;X\subseteq Y\Rightarrow\text{cl}(X)\subseteq\text{cl}(Y)\quad 3.\;\text{cl}(\text{cl}(X))=\text{cl}(X)$$
+      </div>
+    </div>
+    <div class="card">
+      <h2>Formálny koncept + Úplný zväz</h2>
+      <div class="formula-box">
+        $$(X,Y):\quad\uparrow(X)=Y\;\&\;\downarrow(Y)=X$$
+        $$(X_1,Y_1)\leq(X_2,Y_2)\iff X_1\subseteq X_2\iff Y_2\subseteq Y_1$$
+      </div>
+      <p>Množina všetkých konceptov $\mathfrak{B}(B,A,R)$ tvorí <strong>úplný zväz</strong>.</p>
+    </div>
+  </div>
+
+  <div class="explain-view" id="ev-0">
+    <div class="explain-card">
+      <h2>Čo je FCA? Základná intuícia</h2>
+      <div class="analogy">
+        <strong>Predstav si databázu filmov.</strong> Riadky sú filmy (objekty B), stĺpce sú žánre/vlastnosti (atribúty A) a × znamená „tento film má túto vlastnosť". FCA ti pomôže automaticky objaviť skupiny filmov, ktoré zdieľajú presne rovnakú sadu vlastností.
+      </div>
+      <p>Formálny kontext $(B, A, R)$ je teda len formálny názov pre takúto tabuľku. Vznikol v roku 1980, keď Rudolf Wille hľadal matematický základ pre analýzu pojmov (odtiaľ <em>Formal Concept Analysis</em>).</p>
+      <div class="example-box">
+        <p><strong>Príklad tabuľky (objekty = ľudia, atribúty = vlastnosti):</strong></p>
+        <p>a → má I, M &nbsp;|&nbsp; b → má M, F &nbsp;|&nbsp; c → má F, CH, B &nbsp;|&nbsp; d → má všetko</p>
+        <p>Každý riadok hovorí: „Tento objekt má tieto atribúty."</p>
+      </div>
+    </div>
+
+    <div class="explain-card">
+      <h2>Concept-Forming Operátory – čo si spoločné?</h2>
+      <h3>Operátor ↑ (šípka hore) – z objektov na atribúty</h3>
+      <p>Pýta sa: <em>„Čo majú VŠETKY objekty v tejto skupine spoločné?"</em></p>
+      <div class="analogy">
+        Máš skupinu priateľov X = {Adam, Eva, Ján}. ↑(X) = všetky záľuby, ktoré majú <strong>všetci traja</strong>. Ak Adam a Eva majú radi futbal, ale Ján nie, futbal do ↑(X) nepatrí.
+      </div>
+      <div class="key-point">Čím väčšia skupina objektov, tým menej majú spoločného → ↑ je <strong>anti-monotónna</strong>.</div>
+
+      <h3>Operátor ↓ (šípka dole) – z atribútov na objekty</h3>
+      <p>Pýta sa: <em>„Ktorí objekty majú VŠETKY tieto atribúty?"</em></p>
+      <div class="analogy">
+        Chceš nájsť všetkých priateľov, ktorí majú radi futbal AJ históriu AJ cestovanie. ↓({futbal, história, cestovanie}) = len tí, čo majú <strong>všetky tri</strong> záľuby.
+      </div>
+      <div class="key-point">Čím viac atribútov požaduješ, tým menej objektov vyhovie → ↓ je tiež <strong>anti-monotónna</strong>.</div>
+    </div>
+
+    <div class="explain-card">
+      <h2>Galoisova konexia – matematická symetria</h2>
+      <p>Kľúčová vlastnosť: tieto dva operátory sú navzájom „zrkadlové obrazy". Platí:</p>
+      <div class="analogy">
+        <strong>„Skupina objektov X má všetky atribúty Y"</strong> je to isté ako <strong>„skupina atribútov Y patrí všetkým objektom X"</strong>.
+        <br><br>
+        Matematicky: $X \subseteq \downarrow(Y) \iff Y \subseteq \uparrow(X)$
+      </div>
+      <h3>Dôkaz intuíciou</h3>
+      <p>„X ⊆ ↓(Y)" znamená: každý objekt z X má všetky atribúty z Y.</p>
+      <p>„Y ⊆ ↑(X)" znamená: každý atribút z Y je zdieľaný všetkými objektmi z X.</p>
+      <p>Obidve vety hovoria to isté! → $X \times Y \subseteq R$.</p>
+      <h3>Všeobecná Galoisova konexia</h3>
+      <p>Abstraktne: máme dve usporiadané množiny $(P,\leq)$ a $(Q,\leq)$. Dvojica zobrazení $(\varphi, \psi)$ je GK ak sú obidve <em>anti-monotónne</em> a navzájom „adjungované": $p \leq \psi(q) \iff q \leq \varphi(p)$.</p>
+      <div class="key-point">Anti-monotónnosť: čím väčší vstup, tým menší výstup. Zobrať viac objektov → menej spoločných atribútov. Požadovať viac atribútov → menej vyhovujúcich objektov.</div>
+    </div>
+
+    <div class="explain-card">
+      <h2>Uzáverový operátor – čo sa stane keď aplikuješ oboje?</h2>
+      <p>Ak na skupinu objektov X aplikuješ najprv ↑ (nájdeš spoločné atribúty) a potom ↓ (nájdeš VŠETKÝCH objektov s tými atribútmi), dostaneš <strong>uzáver</strong> cl(X).</p>
+      <div class="analogy">
+        Začneš so skupinou {Adam, Eva}. ↑({Adam,Eva}) = {futbal, história} (spoločné záľuby). ↓({futbal,história}) = {Adam, Eva, Ján} (všetci traja majú obe záľuby). Uzáver „doplnil" Jána, pretože zdieľa rovnaké vlastnosti.
+      </div>
+      <h3>3 vlastnosti uzáverového operátora</h3>
+      <ol>
+        <li><strong>Extensivita:</strong> X ⊆ cl(X) – uzáver nikdy neodstraňuje, len pridáva</li>
+        <li><strong>Monotónnosť:</strong> X ⊆ Y → cl(X) ⊆ cl(Y) – väčší vstup → väčší uzáver</li>
+        <li><strong>Idempotencia:</strong> cl(cl(X)) = cl(X) – opätovná aplikácia nič nemení</li>
+      </ol>
+      <div class="key-point">Uzáver je ako „dokončenie" skupiny – pridá všetkých, ktorí by „mali patriť" na základe zdieľaných vlastností.</div>
+    </div>
+
+    <div class="explain-card">
+      <h2>Formálny koncept – maximálny obdĺžnik jedničiek</h2>
+      <p>Formálny koncept $(X, Y)$ je dvojica kde:</p>
+      <ul>
+        <li>X je skupina objektov (extent = rozsah)</li>
+        <li>Y je skupina atribútov (intent = obsah/hĺbka)</li>
+        <li>Platí: X sú <em>presne</em> všetky objekty s atribútmi Y, a Y sú <em>presne</em> všetky atribúty spoločné pre X</li>
+      </ul>
+      <div class="analogy">
+        <strong>Vizuálne:</strong> v tabuľke kontextu je to maximálny „obdĺžnik" samých krížikov. Nemôžeš pridať ďalší riadok ani stĺpec bez toho, aby si narušil celistvosť (niektoré × by chýbalo).
+      </div>
+      <div class="example-box">
+        <p>V tabuľke s {a,b,c,d,e,g,h} × {I,M,F,CH,B}:</p>
+        <p>({a,g}, {I,M,F}) je koncept? ↑({a,g}) = {I,M,F} ✓ a ↓({I,M,F}) = {a,d,g} ✗ (chýba d) → NIE</p>
+        <p>({a,d,g}, {I,M,F}) je koncept? ↑({a,d,g}) = {I,M,F} ✓ a ↓({I,M,F}) = {a,d,g} ✓ → ÁNO</p>
+      </div>
+      <h3>Úplný zväz</h3>
+      <p>Všetky koncepty môžeme usporiadať: koncept s menším extentom je „pod" konceptom s väčším. Toto usporiadanie tvorí <strong>úplný zväz</strong> – hierarchiu pojmov, ktorú môžeme nakresliť ako Hasse diagram. Na vrchole je najvšeobecnejší koncept (veľa objektov, málo atribútov), dole najšpecifickejší.</p>
+      <div class="key-point">Väčší extent = menej atribútov = všeobecnejší koncept. Menší extent = viac atribútov = špecifickejší koncept. Tieto dve podmienky sú ekvivalentné.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 1 ===== -->
+<div class="section" id="sec-1">
+  <div class="view-toggle">
+    <button class="view-btn active" onclick="toggleView(1,'formula',this)">📐 Vzorce</button>
+    <button class="view-btn" onclick="toggleView(1,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+  </div>
+  <div class="formula-view" id="fv-1">
+    <div class="card">
+      <div class="tag-row"><span class="badge badge-purple">Algoritmy</span></div>
+      <h2>Object Intersection</h2>
+      <div class="formula-box"><div class="formula-label">Init</div>$$C = \{A\}$$</div>
+      <pre>for x in B {
+  for Y in C {
+    C = C ∪ { ↑({x}) ∩ Y }
+  }
+}</pre>
+      <div class="formula-box">
+        $$x=a:\;\uparrow(\{a\})=\{I,M\}\Rightarrow C=\{IMFCHB,\{IM\}\}$$
+        $$x=b:\;\uparrow(\{b\})=\{MF\}\Rightarrow C=\{...,\{MF\},\{M\}\}$$
+      </div>
+    </div>
+    <div class="card">
+      <h2>Rice-Siff Algoritmus</h2>
+      <div class="formula-box"><div class="formula-label">Init</div>$$C,D\leftarrow\{(\downarrow\uparrow(\{b\}),\uparrow(\{b\}))\mid b\in B\}$$</div>
+      <div class="formula-box"><div class="formula-label">Vzdialenosť</div>$$s\big((X_1,Y_1),(X_2,Y_2)\big)=1-\frac{|Y_1\cap Y_2|}{|Y_1\cup Y_2|}$$</div>
+      <pre>while |D| > 1 {
+  m = min s(c1,c2) pre c1≠c2 ∈ D
+  E = { páry s s=m }
+  F = { (↓(Y1∩Y2), Y1∩Y2) }
+  D = (D ∪ F) − {(X1,Y1) ∈ E}
+  C = C ∪ F
+}
+return C</pre>
+      <p>Výsledok: ~$2|B|$ konceptov (lineárny počet)</p>
+    </div>
+  </div>
+  <div class="explain-view" id="ev-1">
+    <div class="explain-card">
+      <h2>Object Intersection – ako nájsť všetky intenty?</h2>
+      <h3>Problém</h3>
+      <p>Teoreticky by sme mohli brať každú podmnožinu B, aplikovať ↑ a dostať intent. Ale podmnožín B je $2^{|B|}$ – pri 50 objektoch je to viac ako bilión! Potrebujeme lepší spôsob.</p>
+      <h3>Kľúčová myšlienka</h3>
+      <div class="analogy">
+        <strong>Prienik dvoch intentov je opäť intent.</strong> Je to ako v topológii: prienik uzavretých množín je uzavretá množina. Preto môžeme všetky intenty generovať len pomocou prienikov!
+      </div>
+      <h3>Algoritmus krok za krokom</h3>
+      <ol>
+        <li>Začni s C = {A} – celá množina atribútov je „triviálny" intent (prázdna skupina objektov má všetky atribúty)</li>
+        <li>Pre každý objekt x: zisti jeho atribúty ↑({x})</li>
+        <li>Prienikuj ↑({x}) s každým doterajším intentom v C</li>
+        <li>Každý nový prienik je nový intent – pridaj ho do C (ak tam ešte nie je)</li>
+      </ol>
+      <div class="example-box">
+        <p><strong>Príklad s tabuľkou a,b,c,... × I,M,F,CH,B:</strong></p>
+        <p>C = {IMFCHB}</p>
+        <p>Objekt a má I,M → ↑({a})={I,M}. Prienik s IMFCHB = {I,M}. → C = {IMFCHB, IM}</p>
+        <p>Objekt b má M,F → ↑({b})={M,F}. Prienik s IMFCHB = {M,F}, s {I,M} = {M}. → C = {IMFCHB, IM, MF, M}</p>
+        <p>Pokračujeme, kým neprejdeme všetkých objektov.</p>
+      </div>
+      <div class="key-point">Na konci C obsahuje presne všetky intenty kontextu. Algoritmus je správny, pretože každý intent je prienik nejakých riadkov tabuľky.</div>
+    </div>
+
+    <div class="explain-card">
+      <h2>Rice-Siff – inteligentné zjednodušenie</h2>
+      <h3>Motivácia</h3>
+      <p>Niekedy nechceme VŠETKY koncepty – pri veľkých kontextoch ich môže byť exponenciálne veľa. Chceme len „najdôležitejšie" ~2|B| konceptov.</p>
+      <h3>Základná myšlienka</h3>
+      <div class="analogy">
+        Predstav si, že máš 100 studentov a chceš ich zaradiť do skupín podľa záľub. Namiesto toho, aby si vytvoril skupinu pre každú možnú kombináciu záľub, začneš s jednou skupinou na každého študenta a postupne <strong>spájaš najsimilárnejšie skupiny</strong>. Je to ako hierarchické zhlukovanie (clustering).
+      </div>
+      <h3>Krok za krokom</h3>
+      <ol>
+        <li><strong>Inicializácia:</strong> Pre každý objekt b ∈ B vytvor „triviálny" koncept: (↓↑({b}), ↑({b})). To je koncept, ktorého intent = atribúty objektu b, a extent = všetci objekty so tými atribútmi.</li>
+        <li><strong>Vzdialenosť (Jaccard):</strong> Meriame, ako si podobné dva koncepty. Vzdialenosť = 1 - |prienik intentov| / |zjednotenie intentov|. Malá vzdialenosť = veľmi podobné intenty.</li>
+        <li><strong>Iterácia:</strong> Nájdi dva najsimilárnejšie koncepty (s minimálnou vzdialenosťou). Zlúč ich: nový intent = prienik ich intentov, nový extent = ↓(nový intent). Vymaž pôvodné dva z „aktívnych", pridaj nový.</li>
+        <li><strong>Koniec:</strong> Keď zostane jeden aktívny koncept, vráť všetky koncepty, ktoré sme kedy vytvorili.</li>
+      </ol>
+      <div class="example-box">
+        <p><strong>Prečo prienik intentov?</strong> Ak A = {M,F,B} a B = {M,F,CH}, ich prienik je {M,F}. Nový koncept = „objekty, ktoré majú M aj F" – to je práve spoločná charakteristika oboch pôvodných skupín.</p>
+      </div>
+      <div class="key-point">Každá iterácia: |D| sa zmenší o 1. Po |D|-1 iteráciách skončíme. Výsledok: ~2|B| konceptov, ktoré „zachytávajú" štruktúru bez exponenciálneho výpočtu.</div>
+      <div class="warning">Rice-Siff nemusí nájsť VŠETKY koncepty – je to aproximácia! Hodí sa keď nám stačí lineárny prehľad štruktúry.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 2 ===== -->
+<div class="section" id="sec-2">
+  <div class="view-toggle">
+    <button class="view-btn active" onclick="toggleView(2,'formula',this)">📐 Vzorce</button>
+    <button class="view-btn" onclick="toggleView(2,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+  </div>
+  <div class="formula-view" id="fv-2">
+    <div class="card">
+      <div class="tag-row"><span class="badge badge-red">NP-ťažké</span></div>
+      <h2>Faktorizácia formálneho kontextu</h2>
+      <div class="formula-box">
+        $$R(b,a)=\bigvee_{f\in F}\big(R_1(b,f)\wedge R_2(f,a)\big)=\max_f\{R_1(b,f)\cdot R_2(f,a)\}$$
+        $$|F|\leq\min\{|B|,|A|\}$$
+      </div>
+    </div>
+    <div class="card">
+      <h2>Spojitosť so Set Cover Problem</h2>
+      <div class="formula-box">
+        $$M:=R,\quad\mathcal{M}:=\{(X,Y)\text{ koncepty}\}$$
+        $$\text{Nájdi min. }C:\;\bigcup_{(X,Y)\in C}X\times Y=R$$
+      </div>
+    </div>
+    <div class="card">
+      <h2>Greedy algoritmus</h2>
+      <pre>C:=∅, U:=M
+while U≠∅:
+  N = argmax |N∩U| pre N∈M
+  C:=C∪{N}, U:=U\N
+return C</pre>
+    </div>
+    <div class="card">
+      <h2>Greedy + Rice-Siff zlepšenie</h2>
+      <div class="formula-box">
+        $$s_{\text{faktorizácia}}=1-\frac{|X_1\cap X_2|}{|X_1\cup X_2|}\quad\text{(extenty, nie intenty!)}$$
+      </div>
+      <p>Rice-Siff vygeneruje ~$2|B|$ kandidátov, Greedy z nich vyberie.</p>
+    </div>
+  </div>
+  <div class="explain-view" id="ev-2">
+    <div class="explain-card">
+      <h2>Faktorizácia – rozlož maticu na dve menšie</h2>
+      <h3>Čo chceme dosiahnuť?</h3>
+      <div class="analogy">
+        <strong>Analogia z lineárnej algebry:</strong> Máš maticu R (100×50). Chceš ju vyjadriť ako súčin dvoch matíc: R = R₁ × R₂, kde R₁ je (100×k) a R₂ je (k×50), pričom k je čo najmenšie. V booleovskej verzii namiesto bežného súčinu používame: bunka je 1, ak existuje nejaký riadok (faktor f), kde obaja sú 1.
+      </div>
+      <h3>Čo sú tie „faktory"?</h3>
+      <p>Každý faktor f zodpovedá jednému <strong>formálnemu konceptu</strong> (X, Y):</p>
+      <ul>
+        <li>R₁(b, f) = 1 práve vtedy, keď objekt b patrí do extenstu X</li>
+        <li>R₂(f, a) = 1 práve vtedy, keď atribút a patrí do intentu Y</li>
+        <li>Faktor „pokryje" všetky políčka (b,a) kde b∈X a a∈Y → celý obdĺžnik X×Y</li>
+      </ul>
+      <div class="key-point">Každý formálny koncept je „maximálny obdĺžnik jedničiek" v matici R. Faktorizácia = pokry celú maticu pomocou čo najmenej takýchto obdĺžnikov.</div>
+      <h3>Príklad</h3>
+      <div class="example-box">
+        <p>Matica R 4×4 s jedničkami na pozíciách: (1,1),(1,2),(2,1),(2,2),(3,3),(3,4),(4,3),(4,4)</p>
+        <p>Sú tu 2 koncepty: ({1,2},{1,2}) a ({3,4},{3,4}). Stačia 2 faktory!</p>
+        <p>Bez faktorizácie by sme potrebovali 8 informácií, s faktorizáciou len 2.</p>
+      </div>
+    </div>
+
+    <div class="explain-card">
+      <h2>Set Cover Problem – prečo je to ťažké?</h2>
+      <h3>Set Cover Problem (SCP)</h3>
+      <p>Máš cieľovú množinu M a systém podmnožín. Chceš vybrať čo najmenej podmnožín, ktorých zjednotenie = M.</p>
+      <div class="analogy">
+        <strong>Životný príklad:</strong> Máš mestá M a chceš otvoriť čo najmenej nemocníc tak, aby každé mesto bolo blízko nejakej. Každá nemocnica „pokrýva" nejaké mestá. SCP = vyber minimálny počet nemocníc.
+      </div>
+      <p>SCP je <strong>NP-ťažký</strong> – neexistuje rýchly algoritmus pre všeobecný prípad. Faktorizácia FCA sa dá previesť na SCP (M = všetky 1 v matici R, podmnožiny = koncepty X×Y), preto je aj faktorizácia NP-ťažká.</p>
+      <h3>Greedy – dobrá aproximácia</h3>
+      <p>Greedy je jednoduchý: vždy vyber tú podmnožinu, ktorá pokryje najviac doteraz nepokrytých prvkov. Opakuj, kým nepokryješ všetko.</p>
+      <div class="key-point">Greedy garantuje: výsledok nie je horší ako (1 + ln|M|) × optimum. Pre reálne problémy to zvyčajne dáva veľmi dobré výsledky.</div>
+      <div class="warning"><strong>Problém v praxi:</strong> Na začiatku nemáme všetky koncepty k dispozícii (je ich exponenciálne veľa). Preto potrebujeme Rice-Siff!</div>
+    </div>
+
+    <div class="explain-card">
+      <h2>Rice-Siff ako zlepšenie Greedy</h2>
+      <p>Namiesto generovania VŠETKÝCH konceptov (exponenciálne) použijeme Rice-Siff na vygenerovanie len ~2|B| „dobrých" kandidátnych konceptov.</p>
+      <div class="analogy">
+        Je to ako pri výbere kandidátov na prácu: namiesto pohovoru so všetkými možnými uchádzačmi (exponenciálne veľa), predselekcouješ len najlepších ~2× väčší počet, ako je miest.
+      </div>
+      <h3>Dôležitý rozdiel: vzdialenosť na extentoch!</h3>
+      <p>Pri faktorizácii Rice-Siff používa vzdialenosť na <strong>extentoch</strong> (nie intentoch ako pri štandardnom Rice-Siff):</p>
+      <div class="key-point">$s = 1 - |X_1 \cap X_2| / |X_1 \cup X_2|$ — spájame koncepty, ktoré majú podobné skupiny objektov (nie podobné atribúty). Dôvod: pre faktorizáciu je dôležité, ktoré objekty sú v rovnakom faktore, nie ktoré atribúty.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 3 ===== -->
+<div class="section" id="sec-3">
+  <div class="view-toggle">
+    <button class="view-btn active" onclick="toggleView(3,'formula',this)">📐 Vzorce</button>
+    <button class="view-btn" onclick="toggleView(3,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+  </div>
+  <div class="formula-view" id="fv-3">
+    <div class="card">
+      <div class="tag-row"><span class="badge badge-teal">Lotfi Zadeh 1965</span></div>
+      <h2>Fuzzy kontext + λ-rez</h2>
+      <div class="formula-box">
+        $$(B,A,r),\quad r:B\times A\to[0,1]$$
+        $$\lambda\text{-cut}(f)=\{x\in X\mid f(x)\geq\lambda\}$$
+      </div>
+      <table>
+        <tr><th></th><th>M</th><th>F</th><th>B</th><th>CH</th><th>I</th></tr>
+        <tr><td>a</td><td>1</td><td>0.8</td><td>0.5</td><td>0.5</td><td>1</td></tr>
+        <tr><td>b</td><td>0.2</td><td>0</td><td>0.7</td><td>1</td><td>0.5</td></tr>
+        <tr><td>c</td><td>0.9</td><td>0.6</td><td>1</td><td>0.8</td><td>0.7</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Jednostranné fuzzy operátory</h2>
+      <div class="formula-box">
+        $$\uparrow(X)(a)=\min_{b\in X}\{r(b,a)\}$$
+        $$\downarrow(g)=\{b\in B\mid\forall a\in A:\;g(a)\leq r(b,a)\}$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Príklad</div>
+        $$g=\{M/0.8,F/0.4,I/0.9,B/0.5,CH/0.5\}$$
+        $$\downarrow(g)=\{a,d,f\}$$
+        $$\uparrow\downarrow(g)=\{M/0.8,F/0.8,B/0.5,CH/0.4,I/0.9\}$$
+      </div>
+      <p>Galois konexia medzi $(\mathcal{P}(B),\subseteq)$ a $([0,1]^A,\subseteq)$</p>
+    </div>
+  </div>
+  <div class="explain-view" id="ev-3">
+    <div class="explain-card">
+      <h2>Prečo Fuzzy? Obmedzenia klasického FCA</h2>
+      <p>Klasický kontext vie len povedať „áno" alebo „nie". Ale realita je iná:</p>
+      <div class="analogy">
+        <strong>Príklad:</strong> „Ján je dobrý matematik." Naozaj je to len áno/nie? Skôr: „Ján je matematik do miery 0.8." Alebo: výsledky testu 80/100 = stupeň 0.8.
+      </div>
+      <h3>Fuzzy kontext</h3>
+      <p>Nahradíme binárnu tabuľku tabuľkou čísel v [0,1]. r(b,a) = „do akej miery objekt b má atribút a".</p>
+      <div class="example-box">
+        <p>Namiesto: „Ján je dobrý v matematike: ×"</p>
+        <p>Fuzzy: „Ján je dobrý v matematike: 0.8"</p>
+        <p>Interpretácia: 1=určite áno, 0.75=skôr áno, 0.5=možno, 0.25=skôr nie, 0=určite nie</p>
+      </div>
+      <h3>λ-rez: späť ku klasike</h3>
+      <p>Ak chceme klasický kontext, nastavíme prah λ: všetko ≥ λ je „áno", ostatné „nie".</p>
+      <div class="key-point">1-rez: len najistejšie vzťahy (r=1). 0.8-rez: všetky s istotou ≥0.8. 0-rez: úplná tabuľka (každý objekt „má" každý atribút). Rôzne λ dávajú rôzne pohľady na rovnaké dáta.</div>
+    </div>
+
+    <div class="explain-card">
+      <h2>Jednostranné fuzzy FCA</h2>
+      <h3>Čo sa zmenilo?</h3>
+      <p>Extenty sú stále klasické množiny (objekt buď patrí alebo nie). Ale intenty sú teraz <strong>fuzzy množiny</strong> – každý atribút má nejaký stupeň „typickosti" pre daný extent.</p>
+      <h3>Operátor ↑ – minimumová agreácia</h3>
+      <p>↑(X)(a) = minimum r(b,a) pre všetky b∈X</p>
+      <div class="analogy">
+        „Do akej miery skupina X zdieľa atribút a?" Berieme NAJSLABŠÍ článok – ak jedna osoba z X má atribút len na 0.3, celá skupina má daný atribút len na 0.3. Je to konzervívny pohľad: „všetci v skupině musia mať a do aspoň takej miery."
+      </div>
+      <h3>Operátor ↓ – prahové filtrovanie</h3>
+      <p>↓(g) = objekty b také, že pre každý atribút a: stupeň objektu r(b,a) ≥ požadovaný stupeň g(a)</p>
+      <div class="analogy">
+        g je „požiadavkový profil" – napr. g = {matematika/0.8, fyzika/0.6}. ↓(g) = všetci, čo majú matematiku aspoň 0.8 A fyziku aspoň 0.6. Každý objekt musí spĺňať VŠETKY požiadavky.
+      </div>
+      <div class="example-box">
+        <p>g = {M/0.8, F/0.4, I/0.9, B/0.5, CH/0.5}</p>
+        <p>Objekt a: r(a,M)=1≥0.8✓, r(a,F)=0.8≥0.4✓, r(a,I)=1≥0.9✓, r(a,B)=0.5≥0.5✓, r(a,CH)=0.5≥0.5✓ → a∈↓(g)</p>
+        <p>Objekt b: r(b,M)=0.2 < 0.8 ✗ → b∉↓(g)</p>
+      </div>
+      <div class="key-point">Galoisova konexia platí aj tu! ↑ a ↓ sú navzájom „adjungované" – symetria zachovaná aj vo fuzzy svete.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 4 ===== -->
+<div class="section" id="sec-4">
+  <div class="view-toggle">
+    <button class="view-btn active" onclick="toggleView(4,'formula',this)">📐 Vzorce</button>
+    <button class="view-btn" onclick="toggleView(4,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+  </div>
+  <div class="formula-view" id="fv-4">
+    <div class="card">
+      <h2>Fuzzy logika – t-normy (konjunkcie)</h2>
+      <div class="formula-box">
+        <p style="color:var(--accent3)">Gödel:</p>$$x\otimes y=\min\{x,y\}$$
+        <p style="color:var(--accent3);margin-top:.5rem">Product:</p>$$x\otimes y=x\cdot y$$
+        <p style="color:var(--accent3);margin-top:.5rem">Łukasiewicz:</p>$$x\otimes y=\max\{x+y-1,0\}$$
+      </div>
+    </div>
+    <div class="card">
+      <h2>Fuzzy implikácie</h2>
+      <div class="formula-box">
+        <p style="color:var(--accent3)">Gödel:</p>$$x\to y=\begin{cases}1&x\leq y\\y&\text{inak}\end{cases}$$
+        <p style="color:var(--accent3);margin-top:.5rem">Product:</p>$$x\to y=\begin{cases}1&x\leq y\\\frac{y}{x}&x>y\end{cases}$$
+        <p style="color:var(--accent3);margin-top:.5rem">Łukasiewicz:</p>$$x\to y=\min\{1-x+y,1\}$$
+      </div>
+      <div class="formula-box"><div class="formula-label">Adjungovaný pár</div>$$x\otimes y\leq z\iff x\leq(y\to z)$$</div>
+    </div>
+    <div class="card">
+      <h2>Bělohlávkove operátory (obojstranné fuzzy)</h2>
+      <div class="formula-box">
+        $$\uparrow(f)(a)=\bigwedge_{b\in B}(f(b)\to r(b,a))$$
+        $$\downarrow(g)(b)=\bigwedge_{a\in A}(g(a)\to r(b,a))$$
+      </div>
+      <h3>Dôkaz Galois konexie</h3>
+      <div class="formula-box">
+        $$f\leq\downarrow(g)\iff f(b)\otimes g(a)\leq r(b,a)\iff g\leq\uparrow(f)$$
+      </div>
+    </div>
+  </div>
+  <div class="explain-view" id="ev-4">
+    <div class="explain-card">
+      <h2>T-normy – tri spôsoby ako kombinovať AND</h2>
+      <p>V klasickej logike: true AND true = true, true AND false = false. Ale vo fuzzy logike: 0.8 AND 0.6 = ???</p>
+      <div class="analogy">
+        <strong>Príklad:</strong> „Ján je dobrý matematik (0.8) AND dobrý fyzik (0.6). Do akej miery je dobrý vedec?"
+      </div>
+      <h3>Gödel (minimum)</h3>
+      <p>min(0.8, 0.6) = <strong>0.6</strong>. Berieme najslabší článok. Konzervatívne – výsledok je obmedzený najhorším komponentom.</p>
+      <div class="key-point">Gödel: výsledok = najslabší člen. 0.9 AND 0.9 = 0.9 (neakumuluje sa).</div>
+      <h3>Product (násobenie)</h3>
+      <p>0.8 × 0.6 = <strong>0.48</strong>. Multiplicatívne – dva menej-než-istí faktory dávajú ešte menej-istý výsledok.</p>
+      <div class="key-point">Product: vždy menší alebo rovnaký ako minimum. Modeluje „nezávislú náhodu": ak oboje s pravdepodobnosťou 0.8, spolu s pravdepodobnosťou 0.64.</div>
+      <h3>Łukasiewicz</h3>
+      <p>max(0.8 + 0.6 - 1, 0) = max(0.4, 0) = <strong>0.4</strong>. Ešte prísnejšie.</p>
+      <div class="key-point">Łukasiewicz: max(x+y-1, 0). Ak x+y ≤ 1, výsledok je 0. Modeluje „zdrojové obmedzenia": ak máš 0.6 a 0.6, spolu presiahnu 1 len o 0.2.</div>
+    </div>
+
+    <div class="explain-card">
+      <h2>Fuzzy implikácie – do akej miery platí „ak-pak"?</h2>
+      <p>Klasicky: ak P=true a Q=false, potom P→Q = false. Vo fuzzy: ak P=0.8 a Q=0.5, P→Q = ???</p>
+      <div class="analogy">
+        <strong>Interpretácia:</strong> „Ak je Ján matematicky zdatný na 0.8, mal by mať analytické myslenie na aspoň 0.8. Má ho na 0.5 – do akej miery splnil podmienku?"
+      </div>
+      <h3>Kedy je implikácia plne splnená (= 1)?</h3>
+      <p>Vždy keď x ≤ y – teda keď „mám aspoň toľko, koľko sa požaduje". 0.5 → 0.8 = 1 (mám 0.5, požadujú 0.8 – nemusím spĺňať podmienku 0.5→0.8 presne, wait..)</p>
+      <div class="key-point">Pozor na smer: x→y = „do akej miery, ak platí x (do miery x), platí y". Ak x=0.3 a y=0.8: podmienka x je len do 0.3, takže požiadavka y=0.8 je „prebytočná" → implikácia je 1 (pravdivá, lebo predpoklad je slabý).</div>
+      <h3>Gödel implikácia</h3>
+      <p>Ak x ≤ y: vráť 1. Inak: vráť y. Príklad: 0.9 → 0.5 = 0.5 (nesplnená podmienka vráti cieľovú hodnotu).</p>
+      <h3>Product implikácia</h3>
+      <p>Ak x ≤ y: vráť 1. Inak: vráť y/x. Príklad: 0.9 → 0.5 = 0.5/0.9 ≈ 0.556. Hovorí „o koľko percent" bola podmienka splnená.</p>
+      <h3>Łukasiewicz</h3>
+      <p>min(1-x+y, 1). Príklad: 0.9 → 0.5 = min(1-0.9+0.5, 1) = min(0.6, 1) = 0.6.</p>
+      <h3>Adjungovaný pár – prečo je to dôležité</h3>
+      <div class="key-point">x⊗y ≤ z ⟺ x ≤ (y→z). Implikácia je presne „transponovaná" t-norma. Toto je kritické pre dôkaz Galoisovej konexie vo fuzzy FCA!</div>
+    </div>
+
+    <div class="explain-card">
+      <h2>Bělohlávkove operátory – obojstranné fuzzy FCA</h2>
+      <p>Teraz sú fuzzy <strong>aj extenty</strong>: f: B→[0,1] hovorí „do akej miery objekt b patrí do skupiny".</p>
+      <h3>Operátor ↑ (rigorózny)</h3>
+      <p>↑(f)(a) = min{f(b)→r(b,a)} pre všetky b∈B</p>
+      <div class="analogy">
+        „Do akej miery sa atribút a 'hodí' pre fuzzovú skupinu f?" Pre každý objekt b sa pýtame: ak b je v skupine s mierou f(b), a r(b,a) je stupeň atribútu b, do akej miery to „dáva zmysel"? Implikácia f(b)→r(b,a) = „ak je b v skupne s mierou f(b), tak r(b,a) je dosť veľké." Berieme minimum cez všetky objekty.
+      </div>
+      <div class="example-box">
+        <p>f(b1)=0.8, r(b1,a)=0.9 → 0.8→0.9 = 1 (b1 v skupne na 0.8, a má na 0.9 – OK)</p>
+        <p>f(b2)=0.9, r(b2,a)=0.5 → 0.9→0.5 = 0.5 (Gödel) – b2 v skupne na 0.9 ale a má len 0.5 – problém</p>
+        <p>↑(f)(a) = min(1, 0.5) = 0.5</p>
+      </div>
+      <h3>Dôkaz Galoisovej konexie (kľúčový krok)</h3>
+      <p>Treba ukázať: f ≤ ↓(g) ⟺ g ≤ ↑(f)</p>
+      <div class="key-point">
+        f(b) ≤ g(a)→r(b,a) &nbsp; [pre všetky a]<br>
+        ⟺ f(b)⊗g(a) ≤ r(b,a) &nbsp; [adjungovaný pár!]<br>
+        ⟺ g(a)⊗f(b) ≤ r(b,a) &nbsp; [komutativita ⊗]<br>
+        ⟺ g(a) ≤ f(b)→r(b,a) &nbsp; [adjungovaný pár znova]<br>
+        ⟺ g(a) ≤ ↑(f)(a) &nbsp; [pre všetky b]
+      </div>
+      <p>Adjungovaný pár je teda <strong>kľúčom</strong> k dôkazu – bez neho by Galoisova konexia nefungovala.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 5 ===== -->
+<div class="section" id="sec-5">
+  <div class="view-toggle">
+    <button class="view-btn active" onclick="toggleView(5,'formula',this)">📐 Vzorce</button>
+    <button class="view-btn" onclick="toggleView(5,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+  </div>
+  <div class="formula-view" id="fv-5">
+    <div class="card">
+      <h2>Puto (Bond)</h2>
+      <div class="formula-box">
+        $$\beta\subseteq B_1\times A_2,\quad\beta\in Bond(C_1,C_2)$$
+        $$\forall b\in B_1:\;\beta(b,-)\in Int(C_2)$$
+        $$\forall a\in A_2:\;\beta(-,a)\in Ext(C_1)$$
+        $$Int(B_1,A_2,\beta)\subseteq Int(C_2),\quad Ext(B_1,A_2,\beta)\subseteq Ext(C_1)$$
+      </div>
+    </div>
+    <div class="card">
+      <h2>Rigorózne operátory (fuzzy puto)</h2>
+      <div class="formula-box">
+        $$\uparrow(f)(a)=\bigwedge_{b}(f(b)\to r(b,a))$$
+        $$\downarrow(g)(b)=\bigwedge_{a}(g(a)\to r(b,a))$$
+      </div>
+      <h3>Kľúčové vzťahy implikácie</h3>
+      <div class="formula-box">
+        $$a\to\bigwedge_i a_i=\bigwedge_i(a\to a_i)$$
+        $$a\to(b\to c)=(a\otimes b)\to c$$
+        $$\bigwedge_i(a_i\to a)=\big(\bigvee_i a_i\big)\to a$$
+      </div>
+    </div>
+  </div>
+  <div class="explain-view" id="ev-5">
+    <div class="explain-card">
+      <h2>Putá – mosty medzi dvoma kontextmi</h2>
+      <h3>Motivácia</h3>
+      <div class="analogy">
+        <strong>Príklad zo života:</strong> Máš kontext C1 = (Študenti, Predmety, r1) – do akej miery je každý študent dobrý v každom predmete. A kontext C2 = (ŠP, Zamerania, r2) – do akej miery každý študijný program pokrýva každé zameranie.
+        <br><br>
+        Chceš „most" β ⊆ Študenti × Zamerania: pre každého študenta, ktoré zamerania by mu zodpovedali?
+      </div>
+      <h3>Podmienky puta</h3>
+      <p>β ∈ Bond(C1, C2) práve vtedy, keď:</p>
+      <ol>
+        <li><strong>Každý riadok je intent C2:</strong> β(b,-) = zamerania relevantné pre študenta b musia byť „uzavretou skupinou zameraní" v zmysle C2. To zaručuje konzistentnosť s kontextom C2.</li>
+        <li><strong>Každý stĺpec je extent C1:</strong> β(-,a) = študenti relevantní pre zameranie a musia tvoriť „uzavretú skupinu študentov" v zmysle C1. To zaručuje konzistentnosť s kontextom C1.</li>
+      </ol>
+      <div class="key-point">Puto nie je len akékoľvek priradenie – musí byť „kompatibilné" s oboma kontextami. Je to ako Galoisova konexia medzi konceptovými zväzmi C1 a C2.</div>
+      <h3>Kľúčové identities implikácie</h3>
+      <ul>
+        <li>a → ∧ᵢ aᵢ = ∧ᵢ (a → aᵢ) — implikácia „distribuuje" cez minimum</li>
+        <li>a → (b → c) = (a⊗b) → c — vnorená implikácia = konjunkcia v predpoklade</li>
+        <li>∧ᵢ (aᵢ → a) = (∨ᵢ aᵢ) → a — zjednotenie predpokladov</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 6 ===== -->
+<div class="section" id="sec-6">
+  <div class="view-toggle">
+    <button class="view-btn active" onclick="toggleView(6,'formula',this)">📐 Vzorce</button>
+    <button class="view-btn" onclick="toggleView(6,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+  </div>
+  <div class="formula-view" id="fv-6">
+    <div class="card">
+      <h2>Benevolentný vs Rigorózny operátor</h2>
+      <table>
+        <tr><th>Typ</th><th>↑(f)(a)</th><th>↓(g)(b)</th></tr>
+        <tr><td>Rigorózny</td><td>$\bigwedge_b(f(b)\to r(b,a))$</td><td>$\bigwedge_a(g(a)\to r(b,a))$</td></tr>
+        <tr><td>Benevolentný</td><td>$\bigvee_b f(b)\otimes r(b,a)$</td><td>$\bigvee_a g(a)\otimes r(b,a)$</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Direktný súčin</h2>
+      <div class="formula-box">
+        <div class="formula-label">Benevolentný C₁⊗C₂</div>
+        $$\beta^{\circ}(b_1,b_2)=\bigvee_{a_1,a_2}E(a_1,a_2)\otimes r_1(b_1,a_1)\otimes r_2(b_2,a_2)$$
+      </div>
+      <div class="formula-box">
+        <div class="formula-label">Rigorózny C₂→C₁</div>
+        $$\beta^{\to}(b_1,b_2)=\bigwedge_{a_1,a_2}\big(E(a_1,a_2)\to(r_2(b_2,a_2)\to r_1(b_1,a_1))\big)$$
+      </div>
+    </div>
+    <div class="card">
+      <h2>Faktorizácia E + Modularita</h2>
+      <div class="formula-box">
+        $$E=\bigvee_{i\in F}f_i(a_1)\otimes g_i(a_2)$$
+        $$\beta^{\circ}=\bigvee_{i\in F}\beta_i^{\circ}\quad\text{(benevolentný)}$$
+        $$\beta^{\to}=\bigwedge_{i\in F}\beta_i^{\to}\quad\text{(rigorózny)}$$
+      </div>
+    </div>
+  </div>
+  <div class="explain-view" id="ev-6">
+    <div class="explain-card">
+      <h2>Benevolentný vs Rigorózny – prísny alebo mierny hodnotiteľ?</h2>
+      <div class="analogy">
+        <strong>Scenár:</strong> Každý študent (b) má profil záľub, každý kurz (a) vyžaduje záľuby. Chceme vedieť, do akej miery študent b „vyhovuje" kurzu (teda do akej miery patrí do ↓(g) kde g = požiadavky).
+      </div>
+      <h3>Rigorózny operátor (cez →)</h3>
+      <p>↓(g)(b) = ∧ₐ {g(a) → r(b,a)}</p>
+      <p>Pre každý atribút a zvlášť sa pýta: „Keď je atribút a požadovaný na úrovni g(a), má ho objekt b na tej úrovni?" Výsledok = minimum cez všetky atribúty.</p>
+      <div class="key-point"><strong>Studenta zoberíme len ak splní KAŽDÚ požiadavku.</strong> Ak je slabý v čo i len jednej oblasti, jeho celkové skóre klesne. Striktná hodnotová komisia.</div>
+      <h3>Benevolentný operátor (cez ⊗)</h3>
+      <p>↓(g)(b) = ∨ₐ {g(a) ⊗ r(b,a)}</p>
+      <p>Pre každý atribút a: „Nakoľko je a požadovaný (g(a)) A nakoľko ho má b (r(b,a))?" Berie maximum cez všetky atribúty.</p>
+      <div class="key-point"><strong>Stačí ak má objekt aspoň jeden silný atribút.</strong> Ak je excelentný v jednej oblasti, kompenzuje slabosti. Benevolentná komisia.</div>
+      <div class="example-box">
+        <p>Požiadavky g = {mat/0.8, fyz/0.6, prog/0.9}</p>
+        <p>Študent b: mat=0.3, fyz=0.9, prog=0.2</p>
+        <p>Rigorózny: min(0.8→0.3, 0.6→0.9, 0.9→0.2) = min(0.3, 1, 0.2) = 0.2 (slabý výsledok)</p>
+        <p>Benevolentný: max(0.8⊗0.3, 0.6⊗0.9, 0.9⊗0.2) = max(0.3, 0.6, 0.2) = 0.6 (lepší výsledok)</p>
+      </div>
+    </div>
+
+    <div class="explain-card">
+      <h2>Direktný súčin – kombinovanie kontextov cez externú informáciu</h2>
+      <h3>Scenár</h3>
+      <div class="analogy">
+        C1 = (Študenti, Predmety SŠ, r1) – záľuby/výsledky študentov<br>
+        C2 = (ŠP, Zamerania, r2) – čo každý ŠP pokrýva<br>
+        E ⊆ Predmety × Zamerania – externá info: matematika súvisí so STEM zameraním na 0.9
+        <br><br>
+        Chceme: β(b1, b2) = do akej miery by mal byť študent b1 priradený k ŠP b2?
+      </div>
+      <h3>Benevolentný direktný súčin (C1⊗C2)</h3>
+      <p>β°(b1,b2) = ∨ₐ₁,ₐ₂ E(a1,a2) ⊗ r1(b1,a1) ⊗ r2(b2,a2)</p>
+      <p>Stačí existovať aspoň jedna „cesta" a1→a2 kde: E(a1,a2) je vysoké (predmet a1 súvisí so zameraním a2) A r1(b1,a1) je vysoké (študent b1 je dobrý v a1) A r2(b2,a2) je vysoké (ŠP b2 pokrýva a2).</p>
+      <h3>Rigorózny direktný súčin (C2→C1)</h3>
+      <p>β→(b1,b2) = ∧ₐ₁,ₐ₂ (E(a1,a2) → (r2(b2,a2) → r1(b1,a1)))</p>
+      <p>Pre KAŽDÚ dvojicu (a1,a2): ak E hovorí „predmet a1 súvisí so zameraním a2" A ŠP b2 pokrýva a2 na vysokej úrovni, POTOM musí byť študent b1 dobrý v a1.</p>
+    </div>
+
+    <div class="explain-card">
+      <h2>Modularita – rozkladaj a vládni</h2>
+      <h3>Myšlienka</h3>
+      <p>Externá informácia E môže byť komplexná. Ak ju vieme faktorizovať E = ∨ᵢ fᵢ⊗gᵢ, každý faktor (fᵢ, gᵢ) reprezentuje jeden „tematický modul":</p>
+      <div class="example-box">
+        <p>f1(a1) = „predmet a1 patrí do STEM oblasti" (napr. mat=0.9, fyz=0.8, biológia=0.2)</p>
+        <p>g1(a2) = „zameranie a2 je STEM zameranie" (napr. IT=0.9, ekonómia=0.3)</p>
+        <p>f2(a1) = „predmet a1 je humanitný" (história=0.9, mat=0.1)</p>
+        <p>g2(a2) = „zameranie a2 je humanitné" (právo=0.9, IT=0.1)</p>
+      </div>
+      <h3>Výsledok modularity</h3>
+      <p>Rigorózne puto: β→ = ∧ᵢ βᵢ→ (minimum všetkých modulárnych pút)</p>
+      <p>Benevolentné puto: β° = ∨ᵢ βᵢ° (maximum/zjednotenie)</p>
+      <div class="key-point">
+        <strong>Rigorózne:</strong> Študent musí vyhovovať VŠETKÝM modulom zároveň (prísne).<br>
+        <strong>Benevolentné:</strong> Stačí ak sa hodí do aspoň jedného modulu (mierné).
+      </div>
+      <div class="analogy">
+        Predstav si komisiu: rigorózna verzia = každý člen komisie musí súhlasiť. Benevolentná = stačí jeden člen.
+      </div>
+    </div>
+  </div>
+</div>
+
+</main><!-- end #main -->
+
+<!-- FLASHCARD MODE -->
+<div id="flashcard-mode">
+  <div id="fc-filter"></div>
+  <div class="fc-container" onclick="flipCard()">
+    <div class="fc-inner" id="fc-inner">
+      <div class="fc-front">
+        <div class="fc-topic" id="fc-topic"></div>
+        <h3>Otázka</h3>
+        <p id="fc-question"></p>
+        <p class="fc-hint">Klikni pre odpoveď →</p>
+      </div>
+      <div class="fc-back" id="fc-answer"></div>
+    </div>
+  </div>
+  <div class="fc-nav">
+    <button onclick="fcNav(-1)">← Predošlá</button>
+    <span class="fc-counter" id="fc-counter"></span>
+    <button onclick="fcNav(1)">Ďalšia →</button>
+  </div>
+  <div style="margin-top:1rem;text-align:center">
+    <button onclick="shuffleCards()" style="padding:.4rem 1rem;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);cursor:pointer;font-size:.82rem">🔀 Zamiešať</button>
+  </div>
+</div>
+
+<!-- QUIZ MODE -->
+<div id="quiz-mode">
+  <div id="quiz-score"></div>
+  <div id="quiz-container"></div>
+  <button id="quiz-restart" onclick="startQuiz()" style="display:none">Znova spustiť quiz</button>
+</div>
+
+<script>
+// ===== SIDEBAR MOBILE =====
+function openSidebar(){
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('overlay').classList.add('visible');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('visible');
+}
+
+// ===== VIEW TOGGLE =====
+function toggleView(secIdx, mode, btn) {
+  const fv = document.getElementById('fv-'+secIdx);
+  const ev = document.getElementById('ev-'+secIdx);
+  const btns = btn.parentElement.querySelectorAll('.view-btn');
+  btns.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (mode === 'formula') { fv.style.display='block'; ev.style.display='none'; }
+  else { fv.style.display='none'; ev.style.display='block'; }
+  setTimeout(()=>renderMathInElement(document.getElementById('sec-'+secIdx),{
+    delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]
+  }),50);
+}
+
+// ===== NAVIGATION =====
+function setMode(mode) {
+  document.querySelectorAll('.mode-btn').forEach((b,i)=>b.classList.toggle('active',['learn','flash','quiz'][i]===mode));
+  document.getElementById('main').style.display = mode==='learn'?'block':'none';
+  document.getElementById('flashcard-mode').classList.toggle('active',mode==='flash');
+  document.getElementById('quiz-mode').classList.toggle('active',mode==='quiz');
+  if(mode==='flash') showCard();
+  if(mode==='quiz') startQuiz();
+}
+function showSection(idx,btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+idx).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  closeSidebar();
+}
+
+// ===== FLASHCARDS =====
+const allCards = [
+  {topic:"1 – Základné pojmy",q:"Čo je formálny kontext?",a:"Trojica $(B,A,R)$: B = objekty, A = atribúty, R ⊆ B×A je binárna relácia. Zobrazujeme ako tabuľku kde × = $(b,a)\\in R$."},
+  {topic:"1 – Základné pojmy",q:"Čo vracia $\\uparrow(X)$?",a:"Všetky atribúty spoločné pre VŠETKY objekty v X.\n$\\uparrow(X)=\\{a\\in A\\mid\\forall b\\in X:(b,a)\\in R\\}$\nČím väčšia skupina → tým menej spoločného."},
+  {topic:"1 – Základné pojmy",q:"Čo vracia $\\downarrow(Y)$?",a:"Všetky objekty, ktoré majú VŠETKY atribúty z Y.\n$\\downarrow(Y)=\\{b\\in B\\mid\\forall a\\in Y:(b,a)\\in R\\}$\nČím viac atribútov → tým menej objektov."},
+  {topic:"1 – Základné pojmy",q:"Galoisova konexia – ekvivalentná podmienka?",a:"$X\\subseteq\\downarrow(Y)\\iff Y\\subseteq\\uparrow(X)$\nMikroskopicky: oboje hovorí $X\\times Y\\subseteq R$."},
+  {topic:"1 – Základné pojmy",q:"3 vlastnosti všeobecnej Galois konexie?",a:"1. Anti-monotónnosť φ: p1≤p2 → φ(p1)≥φ(p2)\n2. Anti-monotónnosť ψ\n3. Retenzia: p≤ψ(φ(p)) a q≤φ(ψ(q))\nEkvivalentne: p≤ψ(q) ⟺ q≤φ(p)"},
+  {topic:"1 – Základné pojmy",q:"Čo je formálny koncept?",a:"$(X,Y)$ kde $\\uparrow(X)=Y$ a $\\downarrow(Y)=X$.\nX = extent (rozsah), Y = intent (obsah).\nVisuálne: maximálny obdĺžnik samých × v tabuľke."},
+  {topic:"1 – Základné pojmy",q:"Uzáverový operátor – 3 vlastnosti?",a:"cl = ↓∘↑\n1. Extensivita: X ⊆ cl(X)\n2. Monotónnosť: X⊆Y → cl(X)⊆cl(Y)\n3. Idempotencia: cl(cl(X))=cl(X)"},
+  {topic:"1 – Základné pojmy",q:"Čo tvorí množina všetkých konceptov?",a:"Úplný zväz (complete lattice) 𝔅(B,A,R).\nUsporiadanie: (X1,Y1)≤(X2,Y2) ⟺ X1⊆X2 ⟺ Y2⊆Y1"},
+  {topic:"2 – Algoritmy",q:"Object Intersection – základná myšlienka?",a:"Iniciálizácia C={A}.\nPre každý objekt x: prienikuj ↑({x}) s každým intentom v C.\nPrienik intentov je opäť intent (topologická vlastnosť)."},
+  {topic:"2 – Algoritmy",q:"Rice-Siff – aký počet konceptov vracia?",a:"~2|B| konceptov (lineárny).\nZačína s jedným konceptom na objekt, iteratívne spája najsimilárnejšie."},
+  {topic:"2 – Algoritmy",q:"Rice-Siff – vzdialenostná miera?",a:"Jaccard: $s=1-|Y_1\\cap Y_2|/|Y_1\\cup Y_2|$\nMalá vzdialenosť = podobné intenty = spoja sa skôr."},
+  {topic:"3 – Faktorizácia",q:"Faktorizácia FCA – čo hľadáme?",a:"$R=R_1\\circ R_2$ (booleovský súčin).\nKaždý faktor = jeden F. koncept (X,Y).\nCieľ: minimalizovať počet faktorov |F|."},
+  {topic:"3 – Faktorizácia",q:"Súvislosť s Set Cover Problem?",a:"M:=R (jedničky), 𝓜:=F. koncepty.\nHľadáme min. C t.ž. ∪(X,Y)∈C X×Y = R.\nSCP je NP-ťažký → faktorizácia FCA tiež NP-ťažká."},
+  {topic:"3 – Faktorizácia",q:"Greedy zlepšenie cez Rice-Siff?",a:"Rice-Siff generuje ~2|B| kandidátov (nie exponenciálne).\nGreedy vyberá z nich. Pre faktorizáciu: vzdialenosť na extentoch (nie intentoch)!"},
+  {topic:"4 – Fuzzy jednostranne",q:"Fuzzy kontext vs klasický?",a:"Klasický: R⊆B×A (0/1).\nFuzzy: r:B×A→[0,1] (stupne pravdivosti).\nλ-rez: {x|f(x)≥λ} prevedie fuzzy na klasický."},
+  {topic:"4 – Fuzzy jednostranne",q:"Jednostranné fuzzy ↑ a ↓?",a:"↑(X)(a) = min{r(b,a) | b∈X} (najslabší článok skupiny)\n↓(g) = {b∈B | ∀a: g(a)≤r(b,a)} (musí spĺňať všetky požiadavky)"},
+  {topic:"5 – Obojstranné Fuzzy",q:"3 hlavné t-normy?",a:"Gödel: x⊗y = min{x,y}\nProduct: x⊗y = x·y\nŁukasiewicz: x⊗y = max{x+y-1,0}"},
+  {topic:"5 – Obojstranné Fuzzy",q:"3 hlavné fuzzy implikácie?",a:"Gödel: 1 ak x≤y, inak y\nProduct: 1 ak x≤y, inak y/x\nŁukasiewicz: min{1-x+y,1}"},
+  {topic:"5 – Obojstranné Fuzzy",q:"Adjungovaný pár (⊗,→)?",a:"x⊗y ≤ z ⟺ x ≤ (y→z)\nKľúčové pre dôkaz Galois konexie vo fuzzy FCA."},
+  {topic:"5 – Obojstranné Fuzzy",q:"Bělohlávkove operátory?",a:"↑(f)(a) = ∧ᵦ(f(b)→r(b,a))\n↓(g)(b) = ∧ₐ(g(a)→r(b,a))\nGalois konexia medzi ([0,1]^B,⊆) a ([0,1]^A,⊆)."},
+  {topic:"5 – Obojstranné Fuzzy",q:"Dôkaz Galois konexie – kľúčový krok?",a:"f(b)≤g(a)→r(b,a)\n⟺ f(b)⊗g(a)≤r(b,a) [adj. pár]\n⟺ g(a)≤f(b)→r(b,a) [adj. pár znova]\n⟺ g≤↑(f)"},
+  {topic:"6 – Putá",q:"Čo je puto (bond)?",a:"β⊆B1×A2 t.ž.:\n1. ∀b∈B1: β(b,-)∈Int(C2) (každý riadok = intent C2)\n2. ∀a∈A2: β(-,a)∈Ext(C1) (každý stĺpec = extent C1)"},
+  {topic:"7 – Bene/Rigor",q:"Rozdiel rigorózny vs benevolentný operátor?",a:"Rigorózny: down(g)(b)=AND_a(g(a)->r(b,a)) — VSETKY podmienky splnene\nBenevolentny: down(g)(b)=OR_a g(a)xr(b,a) — ASPON JEDEN atribut"},
+  {topic:"7 – Bene/Rigor",q:"Direktný súčin C1⊗C2 (benevolentný)?",a:"β°(b1,b2)=∨ₐ₁,ₐ₂ E(a1,a2)⊗r1(b1,a1)⊗r2(b2,a2)\nExistuje aspoň jedna 'cesta' cez externú info E."},
+  {topic:"7 – Bene/Rigor",q:"Modularita rigorózneho puta?",a:"Ak E=∨ᵢ fᵢ⊗gᵢ (faktorizácia E), potom:\nβ→ = ∧ᵢ βᵢ→ (minimum modulárnych pút)\nβ° = ∨ᵢ βᵢ° (maximum modulárnych pút)"},
+];
+
+let filteredCards=[...allCards];
+let fcIndex=0;
+
+function buildFCFilter(){
+  const uniqueTopics=[...new Set(allCards.map(c=>c.topic))];
+  const div=document.getElementById('fc-filter');
+  uniqueTopics.forEach(t=>{
+    const btn=document.createElement('button');
+    btn.textContent=t;btn.classList.add('on');
+    btn.onclick=()=>{btn.classList.toggle('on');filterCards();};
+    div.appendChild(btn);
+  });
+}
+function filterCards(){
+  const on=new Set([...document.querySelectorAll('#fc-filter button.on')].map(b=>b.textContent));
+  filteredCards=allCards.filter(c=>on.has(c.topic));
+  if(!filteredCards.length)filteredCards=[...allCards];
+  fcIndex=0;showCard();
+}
+function showCard(){
+  if(!filteredCards.length)return;
+  document.getElementById('fc-inner').classList.remove('flipped');
+  const c=filteredCards[fcIndex];
+  document.getElementById('fc-topic').textContent=c.topic;
+  document.getElementById('fc-question').textContent=c.q;
+  document.getElementById('fc-answer').innerHTML=c.a.replace(/\n/g,'<br>');
+  document.getElementById('fc-counter').textContent=`${fcIndex+1} / ${filteredCards.length}`;
+  setTimeout(()=>renderMathInElement(document.getElementById('flashcard-mode'),{
+    delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]
+  }),50);
+}
+function flipCard(){document.getElementById('fc-inner').classList.toggle('flipped');}
+function fcNav(d){document.getElementById('fc-inner').classList.remove('flipped');fcIndex=(fcIndex+d+filteredCards.length)%filteredCards.length;showCard();}
+function shuffleCards(){for(let i=filteredCards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[filteredCards[i],filteredCards[j]]=[filteredCards[j],filteredCards[i]];}fcIndex=0;showCard();}
+
+// ===== QUIZ =====
+const quizData=[
+  {q:"Čo definuje formálny kontext $(B,A,R)$?",opts:["B=objekty,A=atribúty,R⊆B×A","B=atribúty,A=objekty","B=koncepty,A=zväzy","B=fuzzy množiny"],ans:0,exp:"B sú objekty, A sú atribúty, R⊆B×A je binárna relácia."},
+  {q:"$\\uparrow(X)$ vracia...",opts:["Atribúty spoločné pre VŠETKY objekty X","Objekty s aspoň 1 atribútom z X","Uzáver X","Komplement X"],ans:0,exp:"↑(X)={a∈A | ∀b∈X: (b,a)∈R} — všetky spoločné atribúty."},
+  {q:"Galoisova konexia (↑,↓) platí práve vtedy keď:",opts:["X⊆↓(Y) ⟺ Y⊆↑(X)","↑(X)=↓(Y)","X×Y=R","↑∘↓ = id"],ans:0,exp:"Ekvivalentná podmienka: X⊆↓(Y) ⟺ Y⊆↑(X), obe hovoria X×Y⊆R."},
+  {q:"Formálny koncept (X,Y) spĺňa:",opts:["↑(X)=Y a ↓(Y)=X","X⊆Y","X∩Y=∅","↑(X)⊆Y"],ans:0,exp:"Oba operátory musia byť inverzné: ↑(X)=Y AND ↓(Y)=X."},
+  {q:"Object Intersection začína s:",opts:["C={A}","C=∅","C={B}","C=𝒫(A)"],ans:0,exp:"Začíname s C={A} – celá množina atribútov je 'triviálny' intent."},
+  {q:"Rice-Siff vracia ~koľko konceptov?",opts:["~2|B| (lineárny)","~2^|B| (exponenciálny)","~|B|^2","Presne |B|"],ans:0,exp:"Rice-Siff je navrhnutý pre lineárny počet ~2|B| konceptov."},
+  {q:"Faktorizácia FCA je NP-ťažká, lebo sa redukuje na:",opts:["Set Cover Problem","Shortest Path","Knapsack","Matching"],ans:0,exp:"M:=R, podmnožiny:=koncepty X×Y → klasický SCP."},
+  {q:"Fuzzy kontext sa líši od klasického tým, že:",opts:["r:B×A→[0,1]","r:B×A→{-1,0,1}","B a A sú fuzzy","r je reflexívna"],ans:0,exp:"Klasický: R⊆B×A. Fuzzy: r:B×A→[0,1] (stupne pravdivosti)."},
+  {q:"Gödel t-norma je:",opts:["min{x,y}","x·y","max{x+y-1,0}","(x+y)/2"],ans:0,exp:"Tri t-normy: Gödel=min, Product=·, Łukasiewicz=max{x+y-1,0}."},
+  {q:"Adjungovaný pár (⊗,→) hovorí:",opts:["x⊗y≤z ⟺ x≤y→z","x⊗y=y→x","⊗=→ na [0,1]","x→y≤z ⟺ x≤y⊗z"],ans:0,exp:"Adjungovanosť: x⊗y≤z ⟺ x≤(y→z). Kľúčové pre fuzzy GK."},
+  {q:"Łukasiewicz implikácia je:",opts:["min{1-x+y,1}","max{x-y,0}","y/x ak x>y","min{x,y}"],ans:0,exp:"Łuk: x→y=min{1-x+y,1}. Napr. 0.8→0.5=min{0.7,1}=0.7."},
+  {q:"Bělohlávkov ↑(f)(a) je definovaný ako:",opts:["∧ᵦ(f(b)→r(b,a))","∨ᵦ f(b)⊗r(b,a)","∑ᵦ f(b)·r(b,a)","max f(b)"],ans:0,exp:"Rigorózny: ∧ᵦ(f(b)→r(b,a)). Benevolentný by bol ∨ᵦ f(b)⊗r(b,a)."},
+  {q:"Puto β∈Bond(C1,C2) musí spĺňať:",opts:["Každý riadok=intent C2, stĺpec=extent C1","Každý riadok=extent C1","β=r1∘r2","β je symetrická"],ans:0,exp:"β(b,-)∈Int(C2) pre každé b, β(-,a)∈Ext(C1) pre každé a."},
+  {q:"Rozdiel benevolentný vs rigorózny ↓(g)(b)?",opts:["Bene: ∨g(a)⊗r — aspoň 1; Rigor: ∧g(a)→r — všetky","Bene je prísnejší","Sú ekvivalentné","Líšia sa len pre fuzzy"],ans:0,exp:"Rigorózny (→): musíš spĺňať VŠETKY požiadavky. Benevolentný (⊗): stačí ASPOŇ JEDNA."},
+  {q:"Modularita rigorózneho puta pri faktorizácii E=∨ᵢfᵢ⊗gᵢ?",opts:["β→=∧ᵢβᵢ→","β→=∨ᵢβᵢ→","β→=∑ᵢβᵢ→","β→=β1→∘β2→"],ans:0,exp:"Rigorózne puto = minimum (∧) modulárnych pút. Benevolentné = maximum (∨)."},
+];
+
+let quizAnswered=[];let quizScore=0;
+function startQuiz(){
+  quizScore=0;quizAnswered=new Array(quizData.length).fill(false);
+  const c=document.getElementById('quiz-container');c.innerHTML='';
+  document.getElementById('quiz-restart').style.display='none';
+  document.getElementById('quiz-score').textContent=`Skóre: 0 / ${quizData.length}`;
+  quizData.forEach((q,qi)=>{
+    const div=document.createElement('div');div.className='quiz-q';
+    div.innerHTML=`<p class="question">${qi+1}. ${q.q}</p>`;
+    q.opts.forEach((opt,oi)=>{
+      const btn=document.createElement('button');btn.className='quiz-opt';btn.textContent=opt;
+      btn.onclick=()=>answerQuiz(qi,oi,btn,div);div.appendChild(btn);
+    });
+    const fb=document.createElement('div');fb.className='quiz-feedback';fb.id=`qfb-${qi}`;
+    div.appendChild(fb);c.appendChild(div);
+  });
+  setTimeout(()=>renderMathInElement(c,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]}),100);
+}
+function answerQuiz(qi,oi,btn,div){
+  if(quizAnswered[qi])return;quizAnswered[qi]=true;
+  const q=quizData[qi];
+  div.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+  if(oi===q.ans){btn.classList.add('correct');quizScore++;}
+  else{btn.classList.add('wrong');div.querySelectorAll('.quiz-opt')[q.ans].classList.add('correct');}
+  const fb=document.getElementById(`qfb-${qi}`);fb.textContent=q.exp;fb.classList.add('show');
+  document.getElementById('quiz-score').textContent=`Skóre: ${quizScore} / ${quizData.length}`;
+  if(quizAnswered.every(Boolean))document.getElementById('quiz-restart').style.display='block';
+}
+buildFCFilter();
+</script>
+</body>
+</html>
