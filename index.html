@@ -99,6 +99,42 @@ pre{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:
 #quiz-score{font-size:1.1rem;font-weight:700;color:var(--accent2);margin-bottom:1rem;}
 #quiz-restart{padding:.6rem 1.5rem;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:.9rem;}
 
+/* ===== CONCEPT EXPLORER ===== */
+.ic-card{background:#0d1117;border:2px solid #2d3748;border-radius:12px;padding:1.2rem;margin-bottom:1.2rem;}
+.ic-card h2{font-size:1rem;color:var(--accent2);margin-bottom:.3rem;}
+.ic-subtitle{font-size:.82rem;color:var(--muted);margin-bottom:.8rem;}
+.ic-presets{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.9rem;}
+.ic-pbtn{padding:.28rem .7rem;border-radius:20px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;font-size:.75rem;transition:all .15s;}
+.ic-pbtn:hover{border-color:var(--accent);color:var(--accent);}
+.ic-pbtn.ic-pbtn-active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.ic-pbtn.ic-pbtn-clear{border-color:#3d2a2a;color:#f87171;}
+.ic-layout{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start;}
+.ic-tbl-wrap{overflow-x:auto;flex:1;min-width:260px;}
+.ic-tbl{border-collapse:collapse;font-size:.85rem;width:auto;}
+.ic-tbl th{background:#12102a;color:var(--muted);padding:.32rem .65rem;border:1px solid #2d3748;font-weight:600;transition:background .2s,color .2s;}
+.ic-tbl th.ic-ah-sel{background:#0d2a2a;color:var(--accent2);}
+.ic-tbl td{border:1px solid #1e2535;padding:.32rem .65rem;text-align:center;transition:background .2s,color .2s;}
+.ic-tbl td.ic-oh{text-align:left;font-weight:700;cursor:pointer;padding-left:.8rem;color:var(--muted);transition:all .2s;}
+.ic-tbl td.ic-oh:hover{color:var(--accent);}
+.ic-tbl td.ic-oh.ic-oh-sel{color:var(--accent2);}
+.ic-tbl td.ic-oh.ic-oh-miss{color:#fb923c;}
+.ic-tbl tr.ic-row-sel td{background:#0d1a2a;}
+.ic-tbl tr.ic-row-miss td{background:#1a0e00;}
+.ic-tbl td.ic-cell{cursor:pointer;color:#4a5568;}
+.ic-tbl td.ic-cell-concept{background:#0d2a0d!important;color:#4ade80!important;font-weight:700;}
+.ic-tbl td.ic-cell-miss{background:#2a1200!important;color:#fb923c!important;font-weight:700;}
+.ic-tbl td.ic-cell-mark{color:#4a5568;}
+.ic-result{margin-top:.9rem;background:#080d15;border-radius:8px;padding:.8rem 1rem;min-height:2.5rem;}
+.ic-step{padding:.22rem 0;border-bottom:1px solid #0f1a28;color:#bfdbfe;font-size:.83rem;line-height:1.5;}
+.ic-step:last-child{border-bottom:none;}
+.ic-valid{color:#4ade80;font-weight:700;}
+.ic-invalid{color:#f87171;font-weight:700;}
+.ic-formula{font-family:'Consolas',monospace;color:var(--accent2);}
+.ic-legend-box{background:#0d1a2a;border:1px solid #1e3a5a;border-radius:8px;padding:.7rem;font-size:.78rem;min-width:140px;}
+.ic-legend-box p{color:#bfdbfe;margin:.2rem 0;line-height:1.4;}
+.ic-swatch{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:middle;}
+@media(max-width:480px){.ic-legend-box{display:none;}}
+
 /* ===== VARIABLE LEGEND ===== */
 .var-legend{background:#12102a;border:1px solid #3d2a6e;border-radius:10px;padding:1rem;margin-top:.8rem;}
 .var-legend-title{font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.07em;font-weight:700;margin-bottom:.6rem;display:flex;align-items:center;gap:.4rem;}
@@ -378,6 +414,34 @@ pre{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:
   </div>
 
   <div class="calc-view" id="cv-0">
+
+    <!-- INTERACTIVE CONCEPT EXPLORER -->
+    <div class="ic-card">
+      <h2>🔍 Interaktívny prieskumník konceptov</h2>
+      <p class="ic-subtitle">Klikni na riadok objektu (alebo vyber preset) → automaticky vypočíta ↑(X), ↓(Y) a overí, či je to koncept</p>
+      <div class="ic-presets">
+        <button class="ic-pbtn" onclick="icPreset(['a','d','g'],this)">Skús {a, d, g}</button>
+        <button class="ic-pbtn" onclick="icPreset(['a','g'],this)">Skús {a, g} ✗</button>
+        <button class="ic-pbtn" onclick="icPreset(['d'],this)">Skús {d}</button>
+        <button class="ic-pbtn" onclick="icPreset(['c','d','e'],this)">Skús {c, d, e}</button>
+        <button class="ic-pbtn" onclick="icPreset(['d','h'],this)">Skús {d, h}</button>
+        <button class="ic-pbtn" onclick="icPreset(['a','b','d','e','g'],this)">Skús {a,b,d,e,g}</button>
+        <button class="ic-pbtn ic-pbtn-clear" onclick="icPreset([],this)">✕ Vymaž</button>
+      </div>
+      <div class="ic-layout">
+        <div class="ic-tbl-wrap">
+          <table class="ic-tbl" id="ic-tbl"></table>
+        </div>
+        <div class="ic-legend-box">
+          <p><span class="ic-swatch" style="background:#0d2a0d;border:1px solid #4ade80"></span>bunka v koncepte</p>
+          <p><span class="ic-swatch" style="background:#2a1200;border:1px solid #fb923c"></span>chýba objekt</p>
+          <p><span class="ic-swatch" style="background:#0d1a2a"></span>vybraný objekt</p>
+          <p><span class="ic-swatch" style="background:#1a0e00"></span>chýbajúci objekt</p>
+          <p style="margin-top:.5rem;color:var(--accent2);font-weight:600" id="ic-concept-label"></p>
+        </div>
+      </div>
+      <div class="ic-result" id="ic-result"><span style="color:var(--muted)">Vyber objekty kliknutím na riadok alebo použij preset...</span></div>
+    </div>
 
     <div class="calc-card">
       <h2>Kontext – referenčná tabuľka</h2>
@@ -1695,7 +1759,109 @@ function answerQuiz(qi,oi,btn,div){
   document.getElementById('quiz-score').textContent=`Skóre: ${quizScore} / ${quizData.length}`;
   if(quizAnswered.every(Boolean))document.getElementById('quiz-restart').style.display='block';
 }
+// ===== CONCEPT EXPLORER =====
+const IC_OBJS=['a','b','c','d','e','f','g','h'];
+const IC_ATTRS=['I','M','F','CH','B'];
+const IC_DATA={
+  a:new Set(['I','M']),   b:new Set(['M','F']),
+  c:new Set(['F','CH','B']), d:new Set(['I','M','F','CH','B']),
+  e:new Set(['M','F','CH','B']), f:new Set(['F','CH']),
+  g:new Set(['I','M','F']), h:new Set(['I','CH','B'])
+};
+let icX=new Set(), icActivePresetBtn=null;
+
+function icInit(){
+  const tbl=document.getElementById('ic-tbl');
+  if(!tbl) return;
+  let h='<tr><th style="text-align:left;padding-left:.8rem">objekt</th>';
+  IC_ATTRS.forEach(a=>h+=`<th id="ic-ah-${a}">${a}</th>`);
+  h+='</tr>';
+  IC_OBJS.forEach(b=>{
+    h+=`<tr id="ic-row-${b}"><td class="ic-oh" id="ic-oh-${b}" onclick="icToggle('${b}')">${b}</td>`;
+    IC_ATTRS.forEach(a=>{ h+=`<td class="ic-cell" id="ic-c-${b}-${a}" onclick="icToggle('${b}')">${IC_DATA[b].has(a)?'✓':'–'}</td>`; });
+    h+='</tr>';
+  });
+  tbl.innerHTML=h;
+}
+
+function icArrowUp(X){
+  if(!X.size) return new Set(IC_ATTRS);
+  const r=new Set(IC_ATTRS);
+  X.forEach(b=>{ [...r].forEach(a=>{ if(!IC_DATA[b].has(a)) r.delete(a); }); });
+  return r;
+}
+function icArrowDown(Y){
+  const r=new Set();
+  IC_OBJS.forEach(b=>{ if([...Y].every(a=>IC_DATA[b].has(a))) r.add(b); });
+  return r;
+}
+function setStr(s){ return '{'+[...s].sort().join(', ')+'}'; }
+function eqSets(a,b){ return a.size===b.size&&[...a].every(x=>b.has(x)); }
+
+function icToggle(obj){
+  icX.has(obj)?icX.delete(obj):icX.add(obj);
+  if(icActivePresetBtn){ icActivePresetBtn.classList.remove('ic-pbtn-active'); icActivePresetBtn=null; }
+  icRender();
+}
+function icPreset(objs,btn){
+  icX=new Set(objs);
+  if(icActivePresetBtn) icActivePresetBtn.classList.remove('ic-pbtn-active');
+  icActivePresetBtn=btn;
+  if(objs.length) btn.classList.add('ic-pbtn-active');
+  else btn.classList.remove('ic-pbtn-active');
+  icRender();
+}
+
+function icRender(){
+  const X=icX, Y=icArrowUp(X), X2=icArrowDown(Y);
+  const isConc=X.size>0&&eqSets(X,X2);
+  const missing=[...X2].filter(b=>!X.has(b));
+
+  // Reset all
+  IC_OBJS.forEach(b=>{
+    document.getElementById(`ic-row-${b}`).className='';
+    const oh=document.getElementById(`ic-oh-${b}`);
+    oh.className='ic-oh';
+    if(X.has(b)){ document.getElementById(`ic-row-${b}`).classList.add('ic-row-sel'); oh.classList.add('ic-oh-sel'); }
+    else if(X.size&&missing.includes(b)){ document.getElementById(`ic-row-${b}`).classList.add('ic-row-miss'); oh.classList.add('ic-oh-miss'); }
+  });
+  IC_ATTRS.forEach(a=>{ const th=document.getElementById(`ic-ah-${a}`); th.className=Y.has(a)?'ic-ah-sel':''; });
+  IC_OBJS.forEach(b=>IC_ATTRS.forEach(a=>{
+    const cell=document.getElementById(`ic-c-${b}-${a}`);
+    cell.className='ic-cell';
+    const has=IC_DATA[b].has(a);
+    if(X.has(b)&&Y.has(a)&&has) cell.classList.add('ic-cell-concept');
+    else if(!X.has(b)&&missing.includes(b)&&Y.has(a)&&has) cell.classList.add('ic-cell-miss');
+    else if(has) cell.classList.add('ic-cell-mark');
+  }));
+
+  // Legend label
+  const lbl=document.getElementById('ic-concept-label');
+  if(lbl) lbl.textContent=isConc?`koncept (${setStr(X)}, ${setStr(Y)})`:'';
+
+  // Result panel
+  const panel=document.getElementById('ic-result');
+  if(!X.size){ panel.innerHTML='<span style="color:var(--muted)">Vyber objekty kliknutím na riadok alebo použij preset...</span>'; return; }
+
+  let h='';
+  h+=`<div class="ic-step"><span style="color:var(--accent3)">Krok 1 – Vybraný extent X:</span> <span class="ic-formula">${setStr(X)}</span></div>`;
+  h+=`<div class="ic-step"><span style="color:var(--accent3)">Krok 2 – ↑(X):</span> spoločné atribúty všetkých objektov v X = <span class="ic-formula">${setStr(Y)}</span></div>`;
+  h+=`<div class="ic-step"><span style="color:var(--accent3)">Krok 3 – ↓(↑(X)):</span> všetky objekty s atribútmi ${setStr(Y)} = <span class="ic-formula">${setStr(X2)}</span></div>`;
+
+  if(isConc){
+    h+=`<div class="ic-step"><span class="ic-valid">✓ JE TO FORMÁLNY KONCEPT!</span> Platí ↑(X)=Y a ↓(Y)=X — zelený obdĺžnik je maximálny.</div>`;
+  } else if(missing.length){
+    h+=`<div class="ic-step"><span class="ic-invalid">✗ NIE JE KONCEPT</span> — ↓(Y) = ${setStr(X2)} ≠ X = ${setStr(X)}</div>`;
+    h+=`<div class="ic-step" style="color:#fb923c">Chýbajú objekty (oranžové): <span class="ic-formula">{${missing.join(', ')}}</span> — majú tiež všetky atribúty ${setStr(Y)}, takže extent nie je maximálny.</div>`;
+    h+=`<div class="ic-step" style="color:#a5b4fc">👉 Pridaj ${missing.join(', ')} a dostaneš platný koncept <span class="ic-formula">(${setStr(X2)}, ${setStr(Y)})</span></div>`;
+  } else {
+    h+=`<div class="ic-step"><span class="ic-invalid">✗ NIE JE KONCEPT</span> — X obsahuje objekty, ktoré nie sú v ↓(Y)</div>`;
+  }
+  panel.innerHTML=h;
+}
+
 buildFCFilter();
+icInit();
 </script>
 </body>
 </html>
