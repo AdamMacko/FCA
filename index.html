@@ -99,6 +99,16 @@ pre{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:
 #quiz-score{font-size:1.1rem;font-weight:700;color:var(--accent2);margin-bottom:1rem;}
 #quiz-restart{padding:.6rem 1.5rem;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:.9rem;}
 
+/* ===== VARIABLE LEGEND ===== */
+.var-legend{background:#12102a;border:1px solid #3d2a6e;border-radius:10px;padding:1rem;margin-top:.8rem;}
+.var-legend-title{font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.07em;font-weight:700;margin-bottom:.6rem;display:flex;align-items:center;gap:.4rem;}
+.var-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.15rem;}
+.vr{display:flex;gap:.5rem;padding:.25rem .3rem;border-radius:4px;}
+.vr:hover{background:#1e1a40;}
+.vs{min-width:110px;font-family:'Consolas',monospace;font-size:.8rem;color:var(--accent2);white-space:nowrap;}
+.vd{font-size:.8rem;color:#a5b4fc;line-height:1.4;}
+@media(max-width:480px){.var-grid{grid-template-columns:1fr;}.vs{min-width:90px;}}
+
 /* ===== CALC CARDS ===== */
 .calc-view{display:none;}
 .calc-card{background:#0d1a2a;border:1px solid #1e3a5a;border-radius:12px;padding:1.4rem;margin-bottom:1.2rem;}
@@ -260,6 +270,25 @@ pre{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:
         $$(X_1,Y_1)\leq(X_2,Y_2)\iff X_1\subseteq X_2\iff Y_2\subseteq Y_1$$
       </div>
       <p>Množina všetkých konceptov $\mathfrak{B}(B,A,R)$ tvorí <strong>úplný zväz</strong>.</p>
+    </div>
+    <div class="var-legend">
+      <div class="var-legend-title">🔑 Legenda premenných</div>
+      <div class="var-grid">
+        <div class="vr"><span class="vs">$B$</span><span class="vd">množina objektov (napr. ľudia, veci)</span></div>
+        <div class="vr"><span class="vs">$A$</span><span class="vd">množina atribútov (vlastnosti objektov)</span></div>
+        <div class="vr"><span class="vs">$R \subseteq B\times A$</span><span class="vd">binárna relácia – $(b,a)\in R$ = objekt b má vlastnosť a</span></div>
+        <div class="vr"><span class="vs">$X \subseteq B$</span><span class="vd">podmnožina objektov (extent konceptu)</span></div>
+        <div class="vr"><span class="vs">$Y \subseteq A$</span><span class="vd">podmnožina atribútov (intent konceptu)</span></div>
+        <div class="vr"><span class="vs">$\uparrow(X)$</span><span class="vd">atribúty spoločné pre VŠETKY objekty z X</span></div>
+        <div class="vr"><span class="vs">$\downarrow(Y)$</span><span class="vd">objekty, ktoré majú VŠETKY atribúty z Y</span></div>
+        <div class="vr"><span class="vs">$(X, Y)$</span><span class="vd">formálny koncept: (extent/rozsah, intent/hĺbka)</span></div>
+        <div class="vr"><span class="vs">$\mathcal{P}(B)$</span><span class="vd">potenčná množina – množina všetkých podmnožín B</span></div>
+        <div class="vr"><span class="vs">$\mathfrak{B}(B,A,R)$</span><span class="vd">množina všetkých formálnych konceptov kontextu</span></div>
+        <div class="vr"><span class="vs">$\text{cl}(X)$</span><span class="vd">uzáver množiny X = $\downarrow(\uparrow(X))$</span></div>
+        <div class="vr"><span class="vs">$\varphi, \psi$</span><span class="vd">zobrazenia tvoriacich všeobecnú Galoisovu konexiu</span></div>
+        <div class="vr"><span class="vs">$P, Q$</span><span class="vd">čiastočne usporiadané množiny (posets)</span></div>
+        <div class="vr"><span class="vs">$p \leq \psi(\varphi(p))$</span><span class="vd">retenčná podmienka GK: aplikácia oboch zobrazení zväčší</span></div>
+      </div>
     </div>
   </div>
 
@@ -504,6 +533,23 @@ pre{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:
 return C</pre>
       <p>Výsledok: ~$2|B|$ konceptov (lineárny počet)</p>
     </div>
+    <div class="var-legend">
+      <div class="var-legend-title">🔑 Legenda premenných</div>
+      <div class="var-grid">
+        <div class="vr"><span class="vs">$C$</span><span class="vd">množina intentov (rastie počas Object Intersection)</span></div>
+        <div class="vr"><span class="vs">$x \in B$</span><span class="vd">aktuálne spracovávaný objekt v Object Intersection</span></div>
+        <div class="vr"><span class="vs">$Y \in C$</span><span class="vd">aktuálny intent z množiny C (vnútorný cyklus)</span></div>
+        <div class="vr"><span class="vs">$D$</span><span class="vd">aktívna pracovná množina konceptov v Rice-Siff</span></div>
+        <div class="vr"><span class="vs">$s(c_1, c_2)$</span><span class="vd">Jaccard vzdialenosť medzi dvoma konceptmi (0=totožné, 1=disjunktné)</span></div>
+        <div class="vr"><span class="vs">$Y_1, Y_2$</span><span class="vd">intenty porovnávaných konceptov</span></div>
+        <div class="vr"><span class="vs">$|Y_1 \cap Y_2|$</span><span class="vd">počet spoločných atribútov (čitateľ Jaccardu)</span></div>
+        <div class="vr"><span class="vs">$|Y_1 \cup Y_2|$</span><span class="vd">celkový počet rôznych atribútov (menovateľ Jaccardu)</span></div>
+        <div class="vr"><span class="vs">$m$</span><span class="vd">minimálna vzdialenosť v aktuálnej iterácii Rice-Siff</span></div>
+        <div class="vr"><span class="vs">$E$</span><span class="vd">množina párov konceptov s minimálnou vzdialenosťou m</span></div>
+        <div class="vr"><span class="vs">$F$</span><span class="vd">nové koncepty vzniknuté zlúčením (prieniky intentov)</span></div>
+        <div class="vr"><span class="vs">$\downarrow(Y_1 \cap Y_2)$</span><span class="vd">extent nového zlúčeného konceptu</span></div>
+      </div>
+    </div>
   </div>
   <div class="explain-view" id="ev-1">
     <div class="explain-card">
@@ -646,6 +692,23 @@ return C</pre>
         $$s_{\text{faktorizácia}}=1-\frac{|X_1\cap X_2|}{|X_1\cup X_2|}\quad\text{(extenty, nie intenty!)}$$
       </div>
       <p>Rice-Siff vygeneruje ~$2|B|$ kandidátov, Greedy z nich vyberie.</p>
+    </div>
+    <div class="var-legend">
+      <div class="var-legend-title">🔑 Legenda premenných</div>
+      <div class="var-grid">
+        <div class="vr"><span class="vs">$R$</span><span class="vd">pôvodná binárna matica kontextu (čo chceme faktorizovať)</span></div>
+        <div class="vr"><span class="vs">$R_1: B \times F$</span><span class="vd">ľavá faktorová matica – objekt b patriaci do faktoru f</span></div>
+        <div class="vr"><span class="vs">$R_2: F \times A$</span><span class="vd">pravá faktorová matica – faktor f pokrývajúci atribút a</span></div>
+        <div class="vr"><span class="vs">$F$</span><span class="vd">množina faktorov (každý = jeden F. koncept)</span></div>
+        <div class="vr"><span class="vs">$f \in F$</span><span class="vd">konkrétny faktor (index do matíc R1, R2)</span></div>
+        <div class="vr"><span class="vs">$\bigvee$</span><span class="vd">booleovské OR / maximum (sup)</span></div>
+        <div class="vr"><span class="vs">$\wedge$</span><span class="vd">booleovské AND / minimum (inf)</span></div>
+        <div class="vr"><span class="vs">$M$</span><span class="vd">cieľová množina v SCP (= všetky 1-ky v matici R)</span></div>
+        <div class="vr"><span class="vs">$\mathcal{M}$</span><span class="vd">systém podmnožín v SCP (= všetky formálne koncepty)</span></div>
+        <div class="vr"><span class="vs">$C$</span><span class="vd">vybraná pokrývajúca množina konceptov (výsledok Greedy)</span></div>
+        <div class="vr"><span class="vs">$U$</span><span class="vd">nepokryté prvky (aktualizuje sa v každom kroku Greedy)</span></div>
+        <div class="vr"><span class="vs">$N$</span><span class="vd">podmnožina v SCP s maximálnym $|N \cap U|$ (Greedy výber)</span></div>
+      </div>
     </div>
   </div>
   <div class="explain-view" id="ev-2">
@@ -792,6 +855,22 @@ return C</pre>
         $$\uparrow\downarrow(g)=\{M/0.8,F/0.8,B/0.5,CH/0.4,I/0.9\}$$
       </div>
       <p>Galois konexia medzi $(\mathcal{P}(B),\subseteq)$ a $([0,1]^A,\subseteq)$</p>
+    </div>
+    <div class="var-legend">
+      <div class="var-legend-title">🔑 Legenda premenných</div>
+      <div class="var-grid">
+        <div class="vr"><span class="vs">$r: B\times A\to[0,1]$</span><span class="vd">fuzzy relácia – r(b,a) = stupeň, do akého má b atribút a</span></div>
+        <div class="vr"><span class="vs">$[0,1]$</span><span class="vd">interval hodnôt: 0=určite nie, 0.5=možno, 1=určite áno</span></div>
+        <div class="vr"><span class="vs">$\lambda$</span><span class="vd">prahová hodnota (threshold) pre λ-rez</span></div>
+        <div class="vr"><span class="vs">$\lambda\text{-cut}(f)$</span><span class="vd">klasická množina – len prvky s hodnotou ≥ λ</span></div>
+        <div class="vr"><span class="vs">$X \subseteq B$</span><span class="vd">extent – klasická podmnožina objektov</span></div>
+        <div class="vr"><span class="vs">$g: A\to[0,1]$</span><span class="vd">fuzzy intent – každý atribút má nejaký "stupeň typickosti"</span></div>
+        <div class="vr"><span class="vs">$[0,1]^A$</span><span class="vd">množina všetkých fuzzy podmnožín A (intenty)</span></div>
+        <div class="vr"><span class="vs">$\uparrow(X)(a)$</span><span class="vd">minimálna hodnota r(b,a) cez všetky b∈X (najslabší článok)</span></div>
+        <div class="vr"><span class="vs">$\downarrow(g)$</span><span class="vd">objekty, ktoré "spĺňajú" g: g(a)≤r(b,a) pre každé a</span></div>
+        <div class="vr"><span class="vs">$(X, g)$</span><span class="vd">jednostranný fuzzy koncept: klasický extent, fuzzy intent</span></div>
+        <div class="vr"><span class="vs">$g_1 \subseteq g_2$</span><span class="vd">usporiadanie fuzzy množín: g1(a)≤g2(a) pre všetky a</span></div>
+      </div>
     </div>
   </div>
   <div class="explain-view" id="ev-3">
@@ -957,6 +1036,25 @@ return C</pre>
         $$f\leq\downarrow(g)\iff f(b)\otimes g(a)\leq r(b,a)\iff g\leq\uparrow(f)$$
       </div>
     </div>
+    <div class="var-legend">
+      <div class="var-legend-title">🔑 Legenda premenných</div>
+      <div class="var-grid">
+        <div class="vr"><span class="vs">$\otimes$</span><span class="vd">t-norma = fuzzy AND/konjunkcia (Gödel/Product/Łukasiewicz)</span></div>
+        <div class="vr"><span class="vs">$\to$</span><span class="vd">fuzzy implikácia / reziduum t-normy</span></div>
+        <div class="vr"><span class="vs">$x, y, z$</span><span class="vd">pravdivostné hodnoty z [0,1]</span></div>
+        <div class="vr"><span class="vs">$x \otimes y$</span><span class="vd">Gödel: min(x,y) · Product: x·y · Łuk: max(x+y−1,0)</span></div>
+        <div class="vr"><span class="vs">$x \to y$</span><span class="vd">Gödel: y ak x>y, inak 1 · Product: y/x ak x>y · Łuk: min(1−x+y,1)</span></div>
+        <div class="vr"><span class="vs">$(\otimes, \to)$</span><span class="vd">adjungovaný pár: x⊗y≤z ⟺ x≤(y→z)</span></div>
+        <div class="vr"><span class="vs">$f: B\to[0,1]$</span><span class="vd">fuzzy extent – stupeň príslušnosti každého objektu b</span></div>
+        <div class="vr"><span class="vs">$g: A\to[0,1]$</span><span class="vd">fuzzy intent – stupeň typickosti každého atribútu a</span></div>
+        <div class="vr"><span class="vs">$\bigwedge$</span><span class="vd">infimum = minimum (∧) cez množinu hodnôt</span></div>
+        <div class="vr"><span class="vs">$\bigvee$</span><span class="vd">supremum = maximum (∨) cez množinu hodnôt</span></div>
+        <div class="vr"><span class="vs">$\uparrow(f)(a)$</span><span class="vd">min{f(b)→r(b,a) | b∈B} – "do akej miery f 'implikuje' a"</span></div>
+        <div class="vr"><span class="vs">$\downarrow(g)(b)$</span><span class="vd">min{g(a)→r(b,a) | a∈A} – "do akej miery b spĺňa g"</span></div>
+        <div class="vr"><span class="vs">$(f, g)$</span><span class="vd">obojstranný fuzzy koncept: ↑(f)=g a ↓(g)=f</span></div>
+        <div class="vr"><span class="vs">$r(b,a)$</span><span class="vd">stupeň, do akého objekt b má atribút a (z fuzzy kontextu)</span></div>
+      </div>
+    </div>
   </div>
   <div class="explain-view" id="ev-4">
     <div class="explain-card">
@@ -1116,6 +1214,23 @@ return C</pre>
         $$\bigwedge_i(a_i\to a)=\big(\bigvee_i a_i\big)\to a$$
       </div>
     </div>
+    <div class="var-legend">
+      <div class="var-legend-title">🔑 Legenda premenných</div>
+      <div class="var-grid">
+        <div class="vr"><span class="vs">$\beta \subseteq B_1\times A_2$</span><span class="vd">puto (bond) – relácia medzi objektmi C1 a atribútmi C2</span></div>
+        <div class="vr"><span class="vs">$B_1, A_1, r_1$</span><span class="vd">objekty, atribúty, relácia kontextu C1</span></div>
+        <div class="vr"><span class="vs">$B_2, A_2, r_2$</span><span class="vd">objekty, atribúty, relácia kontextu C2</span></div>
+        <div class="vr"><span class="vs">$Int(C)$</span><span class="vd">množina všetkých intentov kontextu C</span></div>
+        <div class="vr"><span class="vs">$Ext(C)$</span><span class="vd">množina všetkých extentov kontextu C</span></div>
+        <div class="vr"><span class="vs">$\beta(b,-)$</span><span class="vd">riadok puta pre objekt b (musí byť intent C2)</span></div>
+        <div class="vr"><span class="vs">$\beta(-,a)$</span><span class="vd">stĺpec puta pre atribút a (musí byť extent C1)</span></div>
+        <div class="vr"><span class="vs">$Bond(C_1,C_2)$</span><span class="vd">množina všetkých platných pút medzi C1 a C2</span></div>
+        <div class="vr"><span class="vs">$f \in [0,1]^B$</span><span class="vd">fuzzy množina objektov (vstup rigorózneho ↑)</span></div>
+        <div class="vr"><span class="vs">$a \to \bigwedge_i a_i$</span><span class="vd">identita: implikácia distribuuje cez minimum</span></div>
+        <div class="vr"><span class="vs">$a\to(b\to c)$</span><span class="vd">identita: vnorená implikácia = konjunkcia v predpoklade</span></div>
+        <div class="vr"><span class="vs">$\bigwedge_i(a_i\to a)$</span><span class="vd">identita: zjednotenie predpokladov (∨aᵢ)→a</span></div>
+      </div>
+    </div>
   </div>
   <div class="explain-view" id="ev-5">
     <div class="explain-card">
@@ -1231,6 +1346,27 @@ return C</pre>
         $$E=\bigvee_{i\in F}f_i(a_1)\otimes g_i(a_2)$$
         $$\beta^{\circ}=\bigvee_{i\in F}\beta_i^{\circ}\quad\text{(benevolentný)}$$
         $$\beta^{\to}=\bigwedge_{i\in F}\beta_i^{\to}\quad\text{(rigorózny)}$$
+      </div>
+    </div>
+    <div class="var-legend">
+      <div class="var-legend-title">🔑 Legenda premenných</div>
+      <div class="var-grid">
+        <div class="vr"><span class="vs">$\bigwedge_a$</span><span class="vd">minimum cez všetky atribúty a (rigorózny – všetky musia platiť)</span></div>
+        <div class="vr"><span class="vs">$\bigvee_a$</span><span class="vd">maximum cez všetky atribúty a (benevolentný – stačí jeden)</span></div>
+        <div class="vr"><span class="vs">$f(b)$</span><span class="vd">stupeň príslušnosti objektu b do fuzzy množiny f</span></div>
+        <div class="vr"><span class="vs">$g(a)$</span><span class="vd">požadovaný stupeň atribútu a (v g = "požiadavkový profil")</span></div>
+        <div class="vr"><span class="vs">$r(b,a)$</span><span class="vd">aktuálna hodnota atribútu a u objektu b</span></div>
+        <div class="vr"><span class="vs">$E: A_1\times A_2\to[0,1]$</span><span class="vd">externá informácia – vzťah medzi atribútmi C1 a C2</span></div>
+        <div class="vr"><span class="vs">$b_1 \in B_1$</span><span class="vd">objekt z kontextu C1 (napr. študent)</span></div>
+        <div class="vr"><span class="vs">$b_2 \in B_2$</span><span class="vd">objekt z kontextu C2 (napr. študijný program)</span></div>
+        <div class="vr"><span class="vs">$a_1 \in A_1$</span><span class="vd">atribút z C1 (napr. predmet na SŠ)</span></div>
+        <div class="vr"><span class="vs">$a_2 \in A_2$</span><span class="vd">atribút z C2 (napr. zameranie ŠP)</span></div>
+        <div class="vr"><span class="vs">$\beta^{\circ}$</span><span class="vd">benevolentné puto (cez ⊗ = AND, hľadá zhodu)</span></div>
+        <div class="vr"><span class="vs">$\beta^{\to}$</span><span class="vd">rigorózne puto (cez → = implikácia, všetky podmienky)</span></div>
+        <div class="vr"><span class="vs">$f_i, g_i$</span><span class="vd">i-tý faktor externej informácie E (po faktorizácii)</span></div>
+        <div class="vr"><span class="vs">$\beta_i^{\circ}, \beta_i^{\to}$</span><span class="vd">čiastkové puto zodpovedajúce i-tému faktoru</span></div>
+        <div class="vr"><span class="vs">$\bigwedge_i \beta_i^{\to}$</span><span class="vd">modularita: rigorózne puto = minimum modulárnych pút</span></div>
+        <div class="vr"><span class="vs">$\bigvee_i \beta_i^{\circ}$</span><span class="vd">modularita: benevolentné puto = maximum modulárnych pút</span></div>
       </div>
     </div>
   </div>
