@@ -239,6 +239,7 @@ pre{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:
   <button class="nav-btn" onclick="showSection(4,this)"><span class="num">5</span>Obojstranné Fuzzy FCA</button>
   <button class="nav-btn" onclick="showSection(5,this)"><span class="num">6</span>Putá medzi kontextami</button>
   <button class="nav-btn" onclick="showSection(6,this)"><span class="num">7</span>Bene/Rigor + Direktný súčin</button>
+  <button class="nav-btn" onclick="showSection(7,this)" style="border-top:1px solid var(--border);margin-top:.3rem;color:#f87171;"><span class="num" style="color:#f87171">✍</span>Písomka 1</button>
 </nav>
 
 <main id="main">
@@ -1568,6 +1569,283 @@ return C</pre>
         Eva: obe miery si blízke (0.6–0.7) — vyvážená kandidátka, rigorózny ju hodnotí vyššie ako Adama.
       </p>
     </div>
+  </div>
+</div>
+
+
+<!-- ===== SECTION 7 – PÍSOMKA 1 ===== -->
+<div class="section" id="sec-7">
+  <div class="calc-card" style="background:#1a0d0d;border-color:#4a1a1a;">
+    <h2 style="color:#f87171;">✍ Písomka 1 – Zadanie</h2>
+    <p class="mini-lbl" style="color:#fca5a5;">Dané kontexty C₁ a C₂, otázky: Fuzzy logika (⊗,→) · Derivačné operátory · Direktný súčin ⊗ OR · Nájdite putá medzi C₁, C₂</p>
+    <div style="display:flex;gap:2rem;flex-wrap:wrap;margin-top:.8rem;">
+      <div>
+        <p class="mini-lbl">Kontext C₁ — objekty {b₁,b₂}, atribúty {a₁,a₂,a₃}</p>
+        <table class="calc-tbl">
+          <tr><th>C₁</th><th>a₁</th><th>a₂</th><th>a₃</th></tr>
+          <tr><td><b>b₁</b></td><td class="hl">1</td><td>0.5</td><td>0.5</td></tr>
+          <tr><td><b>b₂</b></td><td>0.5</td><td class="hl">1</td><td>0</td></tr>
+        </table>
+      </div>
+      <div>
+        <p class="mini-lbl">Kontext C₂ — objekty {b₃,b₄,b₅}, atribúty {a₄,a₅}</p>
+        <table class="calc-tbl">
+          <tr><th>C₂</th><th>a₄</th><th>a₅</th></tr>
+          <tr><td><b>b₃</b></td><td class="hl">1</td><td class="hl">1</td></tr>
+          <tr><td><b>b₄</b></td><td>0.5</td><td>0</td></tr>
+          <tr><td><b>b₅</b></td><td>0.5</td><td>0.5</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- OTÁZKA 1: Fuzzy logika -->
+  <div class="calc-card">
+    <h2>Otázka 1 — Fuzzy logika: t-normy (⊗) a implikácie (→)</h2>
+    <p class="mini-lbl">Použijeme Gödel systém: ⊗ = min, → = Gödel implikácia</p>
+    <h3>T-normy ⊗ (fuzzy AND / konjunkcia)</h3>
+    <table class="calc-tbl">
+      <tr><th>Názov</th><th>Vzorec</th><th>0.5 ⊗ 0.5</th><th>1 ⊗ 0.5</th><th>0.5 ⊗ 0</th></tr>
+      <tr><td class="hl">Gödel</td><td>min(x, y)</td><td class="hl">0.5</td><td class="hl">0.5</td><td class="hl">0</td></tr>
+      <tr><td>Product</td><td>x · y</td><td>0.25</td><td>0.5</td><td>0</td></tr>
+      <tr><td>Łukasiewicz</td><td>max(x+y−1, 0)</td><td>0</td><td>0.5</td><td>0</td></tr>
+    </table>
+    <h3>Implikácie → (reziduá t-noriem)</h3>
+    <table class="calc-tbl">
+      <tr><th>Názov</th><th>Vzorec</th><th>1 → 0.5</th><th>0.5 → 1</th><th>0.5 → 0.5</th><th>0.5 → 0</th></tr>
+      <tr><td class="hl">Gödel</td><td>ak x≤y: 1, inak y</td><td class="hl">0.5</td><td class="hl">1</td><td class="hl">1</td><td class="hl">0</td></tr>
+      <tr><td>Product</td><td>ak x≤y: 1, inak y/x</td><td>0.5</td><td>1</td><td>1</td><td>0</td></tr>
+      <tr><td>Łukasiewicz</td><td>min(1−x+y, 1)</td><td>0.5</td><td>1</td><td>1</td><td>0.5</td></tr>
+    </table>
+    <div class="step-result">Kľúčová vlastnosť — adjungovaný pár: x ⊗ y ≤ z &nbsp;⟺&nbsp; x ≤ (y → z)</div>
+  </div>
+
+  <!-- OTÁZKA 2: Derivačné operátory -->
+  <div class="calc-card">
+    <h2>Otázka 2 — Derivačné (Bělohlávkove) operátory na C₁</h2>
+    <p class="mini-lbl">Fuzzy extent f : B→[0,1] · Rigorózny ↑(f)(a) = ∧ᵦ { f(b) → r(b,a) } · Gödel implikácia</p>
+
+    <h3>Krok 1 — Vypočítaj ↑(f) pre f = {b₁/1, b₂/1} (celá skupina)</h3>
+    <p style="color:#bfdbfe;font-size:.85rem;margin-bottom:.4rem">↑(f)(aⱼ) = min{ f(b₁)→r(b₁,aⱼ),  f(b₂)→r(b₂,aⱼ) }</p>
+    <table class="calc-tbl">
+      <tr><th>Atribút</th><th>r(b₁,a)</th><th>f(b₁)=1 → r(b₁,a)</th><th>r(b₂,a)</th><th>f(b₂)=1 → r(b₂,a)</th><th>min = ↑(f)(a)</th></tr>
+      <tr><td>a₁</td><td>1</td><td class="hl">1→1 = 1</td><td>0.5</td><td class="bad">1→0.5 = 0.5</td><td class="hl">0.5</td></tr>
+      <tr><td>a₂</td><td>0.5</td><td class="bad">1→0.5 = 0.5</td><td>1</td><td class="hl">1→1 = 1</td><td class="hl">0.5</td></tr>
+      <tr><td>a₃</td><td>0.5</td><td class="bad">1→0.5 = 0.5</td><td>0</td><td class="bad">1→0 = 0</td><td class="bad">0</td></tr>
+    </table>
+    <div class="step-result">↑({b₁/1, b₂/1}) = { a₁/0.5, a₂/0.5, a₃/0 }</div>
+
+    <h3>Krok 2 — Vypočítaj ↓(g) pre g = { a₁/0.5, a₂/0.5, a₃/0 }</h3>
+    <p style="color:#bfdbfe;font-size:.85rem;margin-bottom:.4rem">↓(g)(b) = min{ g(aⱼ)→r(b,aⱼ) } pre každé aⱼ</p>
+    <table class="calc-tbl">
+      <tr><th>Objekt</th><th>g(a₁)=0.5 → r(b,a₁)</th><th>g(a₂)=0.5 → r(b,a₂)</th><th>g(a₃)=0 → r(b,a₃)</th><th>min = ↓(g)(b)</th></tr>
+      <tr><td>b₁</td><td class="hl">0.5→1 = 1</td><td class="bad">0.5→0.5 = 1</td><td class="hl">0→0.5 = 1</td><td class="hl">1</td></tr>
+      <tr><td>b₂</td><td class="bad">0.5→0.5 = 1</td><td class="hl">0.5→1 = 1</td><td class="hl">0→0 = 1</td><td class="hl">1</td></tr>
+    </table>
+    <div class="step-result">↓(g) = { b₁/1, b₂/1 } = f  → uzáver platí, (f, g) je formálny fuzzy koncept C₁</div>
+
+    <h3>Derivačné operátory na C₂ — vypočítaj ↑({b₃/1})</h3>
+    <table class="calc-tbl">
+      <tr><th>Atribút</th><th>r(b₃,a)</th><th>1 → r(b₃,a) [Gödel]</th><th>↑({b₃/1})(a)</th></tr>
+      <tr><td>a₄</td><td>1</td><td class="hl">1→1 = 1</td><td class="hl">1</td></tr>
+      <tr><td>a₅</td><td>1</td><td class="hl">1→1 = 1</td><td class="hl">1</td></tr>
+    </table>
+    <div class="step-result">↑({b₃/1}) = { a₄/1, a₅/1 } — b₃ je najsilnejší objekt, má oba atribúty naplno</div>
+
+    <h3>↓(g₂) pre g₂ = {a₄/1, a₅/1} na C₂</h3>
+    <table class="calc-tbl">
+      <tr><th>Objekt</th><th>g₂(a₄)=1 → r(b,a₄)</th><th>g₂(a₅)=1 → r(b,a₅)</th><th>min = ↓(g₂)(b)</th></tr>
+      <tr><td>b₃</td><td class="hl">1→1 = 1</td><td class="hl">1→1 = 1</td><td class="hl">1</td></tr>
+      <tr><td>b₄</td><td class="bad">1→0.5 = 0.5</td><td class="bad">1→0 = 0</td><td class="bad">0</td></tr>
+      <tr><td>b₅</td><td class="bad">1→0.5 = 0.5</td><td class="bad">1→0.5 = 0.5</td><td class="bad">0.5</td></tr>
+    </table>
+    <div class="step-result">↓({a₄/1,a₅/1}) = {b₃/1, b₄/0, b₅/0.5} — uzáver ≠ {b₃/1} → nie je čistý uzáver; koncept C₂ so {b₃/1} sa uzatvára na ({b₃/1}, {a₄/1,a₅/1})</div>
+  </div>
+
+  <!-- OTÁZKA 3: Direktný súčin -->
+  <div class="calc-card">
+    <h2>Otázka 3 — Direktný súčin C₁ ⊗ C₂ (benevolentný / OR)</h2>
+    <p class="mini-lbl">β°(b_C₁, b_C₂) = ∨_{a₁∈A₁, a₂∈A₂} r₁(b_C₁, a₁) ⊗ r₂(b_C₂, a₂) &nbsp;·&nbsp; Gödel: ⊗ = min, ∨ = max</p>
+    <p style="color:#bfdbfe;font-size:.85rem;margin:.4rem 0 .7rem">Bez externej info E: benevolentný direktný súčin β°(b_i, b_j) = max over (a₁,a₂) of min(r₁(bᵢ,a₁), r₂(bⱼ,a₂))</p>
+
+    <h3>β°(b₁, b₃) = max{ min(r₁(b₁,a_k), r₂(b₃,a_l)) } cez všetky kombinácie atribútov</h3>
+    <table class="calc-tbl">
+      <tr><th>Kombinácia (a_k, a_l)</th><th>r₁(b₁, a_k)</th><th>r₂(b₃, a_l)</th><th>min(r₁, r₂)</th></tr>
+      <tr><td>(a₁, a₄)</td><td>1</td><td>1</td><td class="hl">1</td></tr>
+      <tr><td>(a₁, a₅)</td><td>1</td><td>1</td><td class="hl">1</td></tr>
+      <tr><td>(a₂, a₄)</td><td>0.5</td><td>1</td><td>0.5</td></tr>
+      <tr><td>(a₂, a₅)</td><td>0.5</td><td>1</td><td>0.5</td></tr>
+      <tr><td>(a₃, a₄)</td><td>0.5</td><td>1</td><td>0.5</td></tr>
+      <tr><td>(a₃, a₅)</td><td>0.5</td><td>1</td><td>0.5</td></tr>
+      <tr style="font-weight:700"><td colspan="3">∨ = maximum = β°(b₁, b₃)</td><td class="hl" style="background:#0d2a0d;color:#4ade80">1</td></tr>
+    </table>
+
+    <h3>β°(b₁, b₄)</h3>
+    <table class="calc-tbl">
+      <tr><th>Kombinácia</th><th>r₁(b₁, a_k)</th><th>r₂(b₄, a_l)</th><th>min</th></tr>
+      <tr><td>(a₁, a₄)</td><td>1</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₁, a₅)</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>(a₂, a₄)</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₂, a₅)</td><td>0.5</td><td>0</td><td>0</td></tr>
+      <tr><td>(a₃, a₄)</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₃, a₅)</td><td>0.5</td><td>0</td><td>0</td></tr>
+      <tr style="font-weight:700"><td colspan="3">∨ = β°(b₁, b₄)</td><td class="hl" style="background:#0d2a0d;color:#4ade80">0.5</td></tr>
+    </table>
+
+    <h3>β°(b₁, b₅)</h3>
+    <table class="calc-tbl">
+      <tr><th>Kombinácia</th><th>r₁(b₁, a_k)</th><th>r₂(b₅, a_l)</th><th>min</th></tr>
+      <tr><td>(a₁, a₄)</td><td>1</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₁, a₅)</td><td>1</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₂, a₄)</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₂, a₅)</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₃, a₄)</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₃, a₅)</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+      <tr style="font-weight:700"><td colspan="3">∨ = β°(b₁, b₅)</td><td class="hl" style="background:#0d2a0d;color:#4ade80">0.5</td></tr>
+    </table>
+
+    <h3>β°(b₂, b₃)</h3>
+    <table class="calc-tbl">
+      <tr><th>Kombinácia</th><th>r₁(b₂, a_k)</th><th>r₂(b₃, a_l)</th><th>min</th></tr>
+      <tr><td>(a₁, a₄)</td><td>0.5</td><td>1</td><td>0.5</td></tr>
+      <tr><td>(a₁, a₅)</td><td>0.5</td><td>1</td><td>0.5</td></tr>
+      <tr><td>(a₂, a₄)</td><td>1</td><td>1</td><td class="hl">1</td></tr>
+      <tr><td>(a₂, a₅)</td><td>1</td><td>1</td><td class="hl">1</td></tr>
+      <tr><td>(a₃, a₄)</td><td>0</td><td>1</td><td>0</td></tr>
+      <tr><td>(a₃, a₅)</td><td>0</td><td>1</td><td>0</td></tr>
+      <tr style="font-weight:700"><td colspan="3">∨ = β°(b₂, b₃)</td><td class="hl" style="background:#0d2a0d;color:#4ade80">1</td></tr>
+    </table>
+
+    <h3>β°(b₂, b₄)</h3>
+    <table class="calc-tbl">
+      <tr><th>Kombinácia</th><th>r₁(b₂, a_k)</th><th>r₂(b₄, a_l)</th><th>min</th></tr>
+      <tr><td>(a₁, a₄)</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₁, a₅)</td><td>0.5</td><td>0</td><td>0</td></tr>
+      <tr><td>(a₂, a₄)</td><td>1</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₂, a₅)</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>(a₃, a₄)</td><td>0</td><td>0.5</td><td>0</td></tr>
+      <tr><td>(a₃, a₅)</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr style="font-weight:700"><td colspan="3">∨ = β°(b₂, b₄)</td><td class="hl" style="background:#0d2a0d;color:#4ade80">0.5</td></tr>
+    </table>
+
+    <h3>β°(b₂, b₅)</h3>
+    <table class="calc-tbl">
+      <tr><th>Kombinácia</th><th>r₁(b₂, a_k)</th><th>r₂(b₅, a_l)</th><th>min</th></tr>
+      <tr><td>(a₁, a₄)</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₁, a₅)</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₂, a₄)</td><td>1</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₂, a₅)</td><td>1</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td>(a₃, a₄)</td><td>0</td><td>0.5</td><td>0</td></tr>
+      <tr><td>(a₃, a₅)</td><td>0</td><td>0.5</td><td>0</td></tr>
+      <tr style="font-weight:700"><td colspan="3">∨ = β°(b₂, b₅)</td><td class="hl" style="background:#0d2a0d;color:#4ade80">0.5</td></tr>
+    </table>
+
+    <h3>Výsledná matica benevolentného direktného súčinu β°</h3>
+    <table class="calc-tbl">
+      <tr><th>β°</th><th>b₃</th><th>b₄</th><th>b₅</th></tr>
+      <tr><td><b>b₁</b></td><td class="hl">1</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td><b>b₂</b></td><td class="hl">1</td><td>0.5</td><td>0.5</td></tr>
+    </table>
+    <div class="step-result">Benevolentný direktný súčin C₁ ⊗ C₂ = β° vyššie. Obaja (b₁,b₂) sa najlepšie hodia k b₃ (stupeň 1).</div>
+  </div>
+
+  <!-- OTÁZKA 4: Putá -->
+  <div class="calc-card">
+    <h2>Otázka 4 — Nájdite putá medzi C₁ a C₂</h2>
+    <p class="mini-lbl">β ⊆ B₁×A₂ je puto ⟺  každý riadok β(b,−) je intent C₂  AND  každý stĺpec β(−,a) je extent C₁</p>
+    <p style="color:#bfdbfe;font-size:.85rem;margin:.4rem 0 .7rem">Puto je binárna relácia β: {b₁,b₂} × {a₄,a₅} → {0,1} (klasická verzia). Overujeme podmienky integrity.</p>
+
+    <h3>Krok 1 — Nájdi všetky intenty C₂ (klasický kontext: hodnoty ≥ 0.5 → ×)</h3>
+    <p style="color:#bfdbfe;font-size:.82rem;margin-bottom:.4rem">Pre klasický test putá: použijeme 0.5-rez C₂ (→ klasický binárny kontext)</p>
+    <table class="calc-tbl">
+      <tr><th>C₂ (0.5-rez)</th><th>a₄</th><th>a₅</th></tr>
+      <tr><td>b₃</td><td class="hl">×</td><td class="hl">×</td></tr>
+      <tr><td>b₄</td><td class="hl">×</td><td></td></tr>
+      <tr><td>b₅</td><td class="hl">×</td><td class="hl">×</td></tr>
+    </table>
+    <p style="color:#bfdbfe;font-size:.82rem;margin:.4rem 0">Intenty C₂ (= uzávery nad atribútmi C₂):</p>
+    <table class="calc-tbl">
+      <tr><th>Intent</th><th>↓C₂ (kto ho má)</th><th>Overenie ↑↓ = intent?</th></tr>
+      <tr><td class="hl">{a₄, a₅}</td><td>{b₃, b₅}</td><td class="hl">↑({b₃,b₅})={a₄,a₅} ✓</td></tr>
+      <tr><td class="hl">{a₄}</td><td>{b₃, b₄, b₅}</td><td class="hl">↑({b₃,b₄,b₅})={a₄} ✓</td></tr>
+      <tr><td class="hl">∅</td><td>{b₃,b₄,b₅}</td><td class="hl">triviálny intent ✓</td></tr>
+    </table>
+
+    <h3>Krok 2 — Nájdi všetky extenty C₁ (0.5-rez)</h3>
+    <table class="calc-tbl">
+      <tr><th>C₁ (0.5-rez)</th><th>a₁</th><th>a₂</th><th>a₃</th></tr>
+      <tr><td>b₁</td><td class="hl">×</td><td class="hl">×</td><td class="hl">×</td></tr>
+      <tr><td>b₂</td><td class="hl">×</td><td class="hl">×</td><td></td></tr>
+    </table>
+    <p style="color:#bfdbfe;font-size:.82rem;margin:.4rem 0">Extenty C₁:</p>
+    <table class="calc-tbl">
+      <tr><th>Extent</th><th>↑C₁ (spoločné atribúty)</th><th>↓↑ = extent?</th></tr>
+      <tr><td class="hl">{b₁, b₂}</td><td>{a₁, a₂}</td><td class="hl">↓({a₁,a₂})={b₁,b₂} ✓</td></tr>
+      <tr><td class="hl">{b₁}</td><td>{a₁, a₂, a₃}</td><td class="hl">↓({a₁,a₂,a₃})={b₁} ✓</td></tr>
+      <tr><td class="hl">∅</td><td>—</td><td class="hl">triviálny extent ✓</td></tr>
+    </table>
+
+    <h3>Krok 3 — Zostav putá: β ⊆ {b₁,b₂} × {a₄,a₅}</h3>
+    <p style="color:#bfdbfe;font-size:.85rem;margin-bottom:.5rem">Každý riadok β(b,−) musí byť intent C₂ a každý stĺpec β(−,a) musí byť extent C₁.</p>
+
+    <p style="color:#fcd34d;font-size:.85rem;font-weight:600;margin:.5rem 0 .3rem">Puto β₁ — triviálne prázdne puto:</p>
+    <table class="calc-tbl">
+      <tr><th>β₁</th><th>a₄</th><th>a₅</th><th>Riadok = intent C₂?</th></tr>
+      <tr><td>b₁</td><td>—</td><td>—</td><td class="hl">∅ ∈ Int(C₂) ✓</td></tr>
+      <tr><td>b₂</td><td>—</td><td>—</td><td class="hl">∅ ∈ Int(C₂) ✓</td></tr>
+      <tr><td>Stĺpec a₄ = extent C₁?</td><td colspan="2">β₁(−,a₄) = ∅</td><td class="hl">∅ ∈ Ext(C₁) ✓</td></tr>
+      <tr><td>Stĺpec a₅ = extent C₁?</td><td colspan="2">β₁(−,a₅) = ∅</td><td class="hl">∅ ∈ Ext(C₁) ✓</td></tr>
+    </table>
+    <div class="step-result" style="margin-bottom:.8rem">β₁ = ∅×∅ je puto ✓ (triviálne)</div>
+
+    <p style="color:#fcd34d;font-size:.85rem;font-weight:600;margin:.5rem 0 .3rem">Puto β₂ — {b₁,b₂} → {a₄} (každý objekt maí vzťah k a₄):</p>
+    <table class="calc-tbl">
+      <tr><th>β₂</th><th>a₄</th><th>a₅</th><th>Riadok = intent C₂?</th></tr>
+      <tr><td>b₁</td><td class="hl">×</td><td>—</td><td class="hl">{a₄} ∈ Int(C₂) ✓</td></tr>
+      <tr><td>b₂</td><td class="hl">×</td><td>—</td><td class="hl">{a₄} ∈ Int(C₂) ✓</td></tr>
+      <tr><td>Stĺpec a₄ = extent C₁?</td><td colspan="2">β₂(−,a₄) = {b₁,b₂}</td><td class="hl">{b₁,b₂} ∈ Ext(C₁) ✓</td></tr>
+      <tr><td>Stĺpec a₅ = extent C₁?</td><td colspan="2">β₂(−,a₅) = ∅</td><td class="hl">∅ ∈ Ext(C₁) ✓</td></tr>
+    </table>
+    <div class="step-result" style="margin-bottom:.8rem">β₂ = {(b₁,a₄),(b₂,a₄)} je puto ✓</div>
+
+    <p style="color:#fcd34d;font-size:.85rem;font-weight:600;margin:.5rem 0 .3rem">Puto β₃ — b₁ → {a₄,a₅}, b₂ → {a₄}:</p>
+    <table class="calc-tbl">
+      <tr><th>β₃</th><th>a₄</th><th>a₅</th><th>Riadok = intent C₂?</th></tr>
+      <tr><td>b₁</td><td class="hl">×</td><td class="hl">×</td><td class="hl">{a₄,a₅} ∈ Int(C₂) ✓</td></tr>
+      <tr><td>b₂</td><td class="hl">×</td><td>—</td><td class="hl">{a₄} ∈ Int(C₂) ✓</td></tr>
+      <tr><td>Stĺpec a₄ = extent C₁?</td><td colspan="2">β₃(−,a₄) = {b₁,b₂}</td><td class="hl">{b₁,b₂} ∈ Ext(C₁) ✓</td></tr>
+      <tr><td>Stĺpec a₅ = extent C₁?</td><td colspan="2">β₃(−,a₅) = {b₁}</td><td class="hl">{b₁} ∈ Ext(C₁) ✓</td></tr>
+    </table>
+    <div class="step-result" style="margin-bottom:.8rem">β₃ = {(b₁,a₄),(b₁,a₅),(b₂,a₄)} je puto ✓</div>
+
+    <p style="color:#fcd34d;font-size:.85rem;font-weight:600;margin:.5rem 0 .3rem">Puto β₄ — {b₁,b₂} → {a₄,a₅} (maximálne puto):</p>
+    <table class="calc-tbl">
+      <tr><th>β₄</th><th>a₄</th><th>a₅</th><th>Riadok = intent C₂?</th></tr>
+      <tr><td>b₁</td><td class="hl">×</td><td class="hl">×</td><td class="hl">{a₄,a₅} ∈ Int(C₂) ✓</td></tr>
+      <tr><td>b₂</td><td class="hl">×</td><td class="hl">×</td><td class="hl">{a₄,a₅} ∈ Int(C₂) ✓</td></tr>
+      <tr><td>Stĺpec a₄ = extent C₁?</td><td colspan="2">β₄(−,a₄) = {b₁,b₂}</td><td class="hl">{b₁,b₂} ∈ Ext(C₁) ✓</td></tr>
+      <tr><td>Stĺpec a₅ = extent C₁?</td><td colspan="2">β₄(−,a₅) = {b₁,b₂}</td><td class="hl">{b₁,b₂} ∈ Ext(C₁) ✓</td></tr>
+    </table>
+    <div class="step-result" style="margin-bottom:.8rem">β₄ = {b₁,b₂}×{a₄,a₅} je puto ✓ (maximálne)</div>
+
+    <p style="color:#fcd34d;font-size:.85rem;font-weight:600;margin:.5rem 0 .3rem">Overenie NEPLATNÉHO puta — β? = b₁→{a₄,a₅}, b₂→{a₄,a₅}:</p>
+    <p style="color:#fca5a5;font-size:.82rem;margin-bottom:.3rem">(Toto je to isté ako β₄, teda platí. Skúsme neplatné: b₁→{a₅}, b₂→∅)</p>
+    <table class="calc-tbl">
+      <tr><th>β_neplatné</th><th>a₄</th><th>a₅</th><th>Riadok = intent C₂?</th></tr>
+      <tr><td>b₁</td><td>—</td><td class="hl">×</td><td class="bad">{a₅} ∉ Int(C₂) ✗ — {a₅} nie je intent!</td></tr>
+      <tr><td>b₂</td><td>—</td><td>—</td><td class="hl">∅ ✓</td></tr>
+    </table>
+    <div class="step-result" style="background:#2a0d0d;border-color:#4a1a1a;color:#f87171">β_neplatné nie je puto ✗ — riadok b₁ = {a₅} nie je intent kontextu C₂ (neexistuje objekt s iba a₅ bez a₄)</div>
+
+    <h3>Zhrnutie — všetky putá medzi C₁ a C₂</h3>
+    <table class="calc-tbl">
+      <tr><th>#</th><th>Puto β</th><th>Riadky (intenty C₂)</th><th>Stĺpce (extenty C₁)</th><th>Platné?</th></tr>
+      <tr><td>β₁</td><td>∅</td><td>b₁→∅, b₂→∅</td><td>a₄→∅, a₅→∅</td><td class="hl">✓</td></tr>
+      <tr><td>β₂</td><td>{(b₁,a₄),(b₂,a₄)}</td><td>b₁→{a₄}, b₂→{a₄}</td><td>a₄→{b₁,b₂}, a₅→∅</td><td class="hl">✓</td></tr>
+      <tr><td>β₃</td><td>{(b₁,a₄),(b₁,a₅),(b₂,a₄)}</td><td>b₁→{a₄,a₅}, b₂→{a₄}</td><td>a₄→{b₁,b₂}, a₅→{b₁}</td><td class="hl">✓</td></tr>
+      <tr><td>β₄</td><td>{b₁,b₂}×{a₄,a₅}</td><td>b₁→{a₄,a₅}, b₂→{a₄,a₅}</td><td>a₄→{b₁,b₂}, a₅→{b₁,b₂}</td><td class="hl">✓</td></tr>
+    </table>
+    <div class="step-result">Bond(C₁,C₂) = { β₁, β₂, β₃, β₄ } — celkom 4 putá tvoria zväz (usporiadaný inklúziou β₁ ⊆ β₂ ⊆ β₄ a β₁ ⊆ β₂ ⊆ β₃ ⊆ β₄)</div>
   </div>
 </div>
 
