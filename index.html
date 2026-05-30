@@ -99,6 +99,32 @@ pre{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:
 #quiz-score{font-size:1.1rem;font-weight:700;color:var(--accent2);margin-bottom:1rem;}
 #quiz-restart{padding:.6rem 1.5rem;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:.9rem;}
 
+/* ===== CALC CARDS ===== */
+.calc-view{display:none;}
+.calc-card{background:#0d1a2a;border:1px solid #1e3a5a;border-radius:12px;padding:1.4rem;margin-bottom:1.2rem;}
+.calc-card h2{font-size:1.1rem;color:#93c5fd;margin-bottom:.8rem;}
+.calc-card h3{font-size:.95rem;color:#60a5fa;margin:1rem 0 .5rem;}
+.calc-card p{font-size:.9rem;line-height:1.7;color:#bfdbfe;margin-bottom:.4rem;}
+.step-box{background:#0a1420;border:1px solid #1e3a5a;border-radius:8px;padding:.6rem .8rem;margin:.5rem 0;}
+.step-row{display:flex;gap:.7rem;align-items:flex-start;padding:.35rem 0;border-bottom:1px solid #142035;}
+.step-row:last-child{border-bottom:none;}
+.step-num{min-width:1.6rem;height:1.6rem;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;margin-top:.15rem;}
+.step-text{font-size:.87rem;color:#bfdbfe;line-height:1.65;}
+.step-result{background:#0d2a1a;border:1px solid #1a4a2a;border-radius:6px;padding:.45rem .8rem;margin:.4rem 0;font-size:.9rem;color:#4ade80;font-family:'Consolas',monospace;}
+.hl{color:#fbbf24;font-weight:600;}
+.ok{color:#4ade80;}
+.no{color:#f87171;}
+.calc-tbl{border-collapse:collapse;font-size:.78rem;margin:.5rem 0;}
+.calc-tbl th,.calc-tbl td{border:1px solid #1e3a5a;padding:.28rem .55rem;text-align:center;color:#bfdbfe;}
+.calc-tbl th{background:#0d1a2a;color:#60a5fa;}
+.calc-tbl td.hl{background:#0d2a0d;color:#4ade80;font-weight:700;}
+.calc-tbl td.q{background:#2a1a00;color:#fbbf24;}
+.calc-tbl td.bad{background:#2a0d0d;color:#f87171;font-weight:700;}
+.calc-tbl{width:100%;margin:.5rem 0;}
+.calc-tbl td,.calc-tbl th{vertical-align:middle;}
+.mini-lbl{font-size:.68rem;color:#60a5fa;text-transform:uppercase;letter-spacing:.05em;margin:.5rem 0 .2rem;}
+@media(max-width:768px){.calc-card{padding:1rem;}.step-text{font-size:.82rem;}.calc-tbl{display:block;overflow-x:auto;}}
+
 /* ===== HAMBURGER ===== */
 #menu-btn{display:none;position:fixed;top:.7rem;left:.7rem;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.45rem .6rem;cursor:pointer;font-size:1.2rem;line-height:1;color:var(--text);}
 #overlay{display:none;position:fixed;inset:0;background:#00000088;z-index:99;}
@@ -176,6 +202,7 @@ pre{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:
   <div class="view-toggle">
     <button class="view-btn active" onclick="toggleView(0,'formula',this)">📐 Vzorce</button>
     <button class="view-btn" onclick="toggleView(0,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+    <button class="view-btn" onclick="toggleView(0,'calc',this)">🔢 Výpočty</button>
   </div>
 
   <div class="formula-view" id="fv-0">
@@ -320,6 +347,125 @@ pre{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:
       <div class="key-point">Väčší extent = menej atribútov = všeobecnejší koncept. Menší extent = viac atribútov = špecifickejší koncept. Tieto dve podmienky sú ekvivalentné.</div>
     </div>
   </div>
+
+  <div class="calc-view" id="cv-0">
+
+    <div class="calc-card">
+      <h2>Kontext – referenčná tabuľka</h2>
+      <p class="mini-lbl">Zobrazuje: ktorý objekt má ktorý atribút (× = má, prázdno = nemá)</p>
+      <table class="calc-tbl">
+        <tr><th>Obj.</th><th>I</th><th>M</th><th>F</th><th>CH</th><th>B</th></tr>
+        <tr><td>a</td><td class="hl">×</td><td class="hl">×</td><td></td><td></td><td></td></tr>
+        <tr><td>b</td><td></td><td class="hl">×</td><td class="hl">×</td><td></td><td></td></tr>
+        <tr><td>c</td><td></td><td></td><td class="hl">×</td><td class="hl">×</td><td class="hl">×</td></tr>
+        <tr><td>d</td><td class="hl">×</td><td class="hl">×</td><td class="hl">×</td><td class="hl">×</td><td class="hl">×</td></tr>
+        <tr><td>e</td><td></td><td class="hl">×</td><td class="hl">×</td><td class="hl">×</td><td class="hl">×</td></tr>
+        <tr><td>f</td><td></td><td></td><td class="hl">×</td><td class="hl">×</td><td></td></tr>
+        <tr><td>g</td><td class="hl">×</td><td class="hl">×</td><td class="hl">×</td><td></td><td></td></tr>
+        <tr><td>h</td><td class="hl">×</td><td></td><td></td><td class="hl">×</td><td class="hl">×</td></tr>
+      </table>
+    </div>
+
+    <div class="calc-card">
+      <h2>Výpočet ↑(X) — spoločné atribúty skupiny objektov</h2>
+      <p class="mini-lbl">Pravidlo: atribút patrí do ↑(X) iba ak ho majú VŠETKY objekty skupiny (prienik riadkov)</p>
+      <h3>↑({a, g}) = ?</h3>
+      <table class="calc-tbl">
+        <tr><th>Atribút</th><th>a má?</th><th>g má?</th><th>Obaja? → ∈ ↑({a,g})</th></tr>
+        <tr><td>I</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓ ÁNO</td></tr>
+        <tr><td>M</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓ ÁNO</td></tr>
+        <tr><td>F</td><td class="bad">✗</td><td class="hl">✓</td><td class="bad">✗ NIE — a ho nemá</td></tr>
+        <tr><td>CH</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗ NIE</td></tr>
+        <tr><td>B</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗ NIE</td></tr>
+      </table>
+      <div class="step-result">↑({a, g}) = {I, M}</div>
+
+      <h3>↑({c, e, f}) = ?</h3>
+      <table class="calc-tbl">
+        <tr><th>Atribút</th><th>c má?</th><th>e má?</th><th>f má?</th><th>Všetci? → ∈ ↑({c,e,f})</th></tr>
+        <tr><td>M</td><td class="bad">✗</td><td class="hl">✓</td><td class="bad">✗</td><td class="bad">✗ NIE — c,f nemajú</td></tr>
+        <tr><td>F</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓ ÁNO</td></tr>
+        <tr><td>CH</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓ ÁNO</td></tr>
+        <tr><td>B</td><td class="hl">✓</td><td class="hl">✓</td><td class="bad">✗</td><td class="bad">✗ NIE — f ho nemá</td></tr>
+        <tr><td>I</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗ NIE</td></tr>
+      </table>
+      <div class="step-result">↑({c, e, f}) = {F, CH}</div>
+    </div>
+
+    <div class="calc-card">
+      <h2>Výpočet ↓(Y) — objekty, ktoré majú všetky požadované atribúty</h2>
+      <p class="mini-lbl">Pravidlo: objekt b ∈ ↓(Y) iba ak má KAŽDÝ atribút z Y (stačí jeden chýbajúci → vypadne)</p>
+      <h3>↓({I, M}) = ?</h3>
+      <table class="calc-tbl">
+        <tr><th>Objekt</th><th>má I?</th><th>má M?</th><th>∈ ↓({I, M})?</th></tr>
+        <tr><td>a</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓ ÁNO</td></tr>
+        <tr><td>b</td><td class="bad">✗</td><td class="hl">✓</td><td class="bad">✗ NIE — chýba I</td></tr>
+        <tr><td>c</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗ NIE</td></tr>
+        <tr><td>d</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓ ÁNO</td></tr>
+        <tr><td>e</td><td class="bad">✗</td><td class="hl">✓</td><td class="bad">✗ NIE — chýba I</td></tr>
+        <tr><td>f</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗ NIE</td></tr>
+        <tr><td>g</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓ ÁNO</td></tr>
+        <tr><td>h</td><td class="hl">✓</td><td class="bad">✗</td><td class="bad">✗ NIE — chýba M</td></tr>
+      </table>
+      <div class="step-result">↓({I, M}) = {a, d, g}</div>
+
+      <h3>↓({F, CH, B}) = ?</h3>
+      <table class="calc-tbl">
+        <tr><th>Objekt</th><th>má F?</th><th>má CH?</th><th>má B?</th><th>∈ ↓({F, CH, B})?</th></tr>
+        <tr><td>a</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗ NIE</td></tr>
+        <tr><td>b</td><td class="hl">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗ NIE — chýba CH, B</td></tr>
+        <tr><td>c</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓ ÁNO</td></tr>
+        <tr><td>d</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓ ÁNO</td></tr>
+        <tr><td>e</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓ ÁNO</td></tr>
+        <tr><td>f</td><td class="hl">✓</td><td class="hl">✓</td><td class="bad">✗</td><td class="bad">✗ NIE — chýba B</td></tr>
+        <tr><td>g</td><td class="hl">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗ NIE — chýba CH, B</td></tr>
+        <tr><td>h</td><td class="bad">✗</td><td class="hl">✓</td><td class="hl">✓</td><td class="bad">✗ NIE — chýba F</td></tr>
+      </table>
+      <div class="step-result">↓({F, CH, B}) = {c, d, e}</div>
+    </div>
+
+    <div class="calc-card">
+      <h2>Overenie: je (X, Y) formálny koncept?</h2>
+      <p class="mini-lbl">Podmienka: ↑(X) = Y  AND  ↓(Y) = X — obe musia platiť súčasne</p>
+      <table class="calc-tbl">
+        <tr><th>Dvojica (X, Y)</th><th>↑(X) = ?</th><th>= Y?</th><th>↓(Y) = ?</th><th>= X?</th><th>Koncept?</th></tr>
+        <tr>
+          <td>({a,d,g}, {I,M})</td>
+          <td>{I,M}∩{IMFCHB}∩{IMF} = {I,M}</td>
+          <td class="hl">✓</td>
+          <td>{a, d, g}</td>
+          <td class="hl">✓</td>
+          <td class="hl">✓ ÁNO</td>
+        </tr>
+        <tr>
+          <td>({a,g}, {I,M})</td>
+          <td>{I,M}∩{IMF} = {I,M}</td>
+          <td class="hl">✓</td>
+          <td>{a,d,g} ≠ {a,g}</td>
+          <td class="bad">✗ chýba d!</td>
+          <td class="bad">✗ NIE</td>
+        </tr>
+      </table>
+      <p style="color:#bfdbfe;font-size:.82rem;margin-top:.5rem">Ak ↓(Y) obsahuje viac objektov ako X, extent nie je maximálny → nie je koncept.</p>
+    </div>
+
+    <div class="calc-card">
+      <h2>Uzáver cl({h}) = ↓↑({h})</h2>
+      <p class="mini-lbl">Krok 1: ↑({h}) = {I, CH, B} &nbsp;·&nbsp; Krok 2: ↓({I, CH, B}) = ?</p>
+      <table class="calc-tbl">
+        <tr><th>Objekt</th><th>má I?</th><th>má CH?</th><th>má B?</th><th>∈ ↓({I, CH, B})?</th></tr>
+        <tr><td>a</td><td class="hl">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗ NIE</td></tr>
+        <tr><td>b</td><td class="bad">✗</td><td class="bad">✗</td><td class="hl">✓</td><td class="bad">✗ NIE</td></tr>
+        <tr><td>c</td><td class="bad">✗</td><td class="hl">✓</td><td class="hl">✓</td><td class="bad">✗ NIE — chýba I</td></tr>
+        <tr><td>d</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓ ÁNO — PRIDANÉ!</td></tr>
+        <tr><td>e</td><td class="bad">✗</td><td class="hl">✓</td><td class="hl">✓</td><td class="bad">✗ NIE — chýba I</td></tr>
+        <tr><td>f</td><td class="bad">✗</td><td class="hl">✓</td><td class="bad">✗</td><td class="bad">✗ NIE</td></tr>
+        <tr><td>g</td><td class="hl">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗ NIE — chýba CH, B</td></tr>
+        <tr><td>h</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓</td><td class="hl">✓ ÁNO — pôvodný</td></tr>
+      </table>
+      <div class="step-result">cl({h}) = {d, h} → uzáver pridal d · ({d, h}, {I, CH, B}) je formálny koncept</div>
+    </div>
+  </div>
 </div>
 
 <!-- ===== SECTION 1 ===== -->
@@ -327,6 +473,7 @@ pre{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:
   <div class="view-toggle">
     <button class="view-btn active" onclick="toggleView(1,'formula',this)">📐 Vzorce</button>
     <button class="view-btn" onclick="toggleView(1,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+    <button class="view-btn" onclick="toggleView(1,'calc',this)">🔢 Výpočty</button>
   </div>
   <div class="formula-view" id="fv-1">
     <div class="card">
@@ -406,6 +553,60 @@ return C</pre>
       <div class="warning">Rice-Siff nemusí nájsť VŠETKY koncepty – je to aproximácia! Hodí sa keď nám stačí lineárny prehľad štruktúry.</div>
     </div>
   </div>
+
+  <div class="calc-view" id="cv-1">
+
+    <div class="calc-card">
+      <h2>Object Intersection – trasovanie algoritmu</h2>
+      <p class="mini-lbl">Init: C = {IMFCHB}. Pre každý objekt x: prienikuj ↑({x}) so VŠETKÝMI doterajšími intentmi v C. Nové prieniky = nové intenty.</p>
+      <table class="calc-tbl">
+        <tr><th>Krok</th><th>Objekt x</th><th>↑({x})</th><th>Nové intenty (prieniky, ktoré ešte nie sú v C)</th><th>C po kroku</th></tr>
+        <tr><td>0 – Init</td><td>—</td><td>—</td><td>—</td><td>{<span class="hl">IMFCHB</span>}</td></tr>
+        <tr><td>1</td><td>a</td><td>{I,M}</td><td>{I,M}∩{IMFCHB} = <span class="hl">{I,M}</span></td><td>+ <span class="hl">IM</span></td></tr>
+        <tr><td>2</td><td>b</td><td>{M,F}</td><td>∩{IMFCHB}=<span class="hl">{M,F}</span>, ∩{IM}=<span class="hl">{M}</span></td><td>+ <span class="hl">MF, M</span></td></tr>
+        <tr><td>3</td><td>c</td><td>{F,CH,B}</td><td>∩{IMFCHB}=<span class="hl">{F,CH,B}</span>, ∩{IM}=<span class="hl">∅</span>, ∩{MF}=<span class="hl">{F}</span>, ∩{M}=∅(už je)</td><td>+ <span class="hl">FCHB, ∅, F</span></td></tr>
+        <tr><td>4</td><td>d</td><td>{IMFCHB}</td><td>Prieniky = existujúce intenty → nič nové</td><td>nezmenené</td></tr>
+        <tr><td>5</td><td>e</td><td>{M,F,CH,B}</td><td>∩{IMFCHB}=<span class="hl">{MFCHB}</span>, ostatné už sú v C</td><td>+ <span class="hl">MFCHB</span></td></tr>
+        <tr><td>6</td><td>g</td><td>{I,M,F}</td><td>∩{IMFCHB}=<span class="hl">{IMF}</span>, ostatné už sú v C</td><td>+ <span class="hl">IMF</span></td></tr>
+        <tr><td>7</td><td>h</td><td>{I,CH,B}</td><td>∩{IMFCHB}=<span class="hl">{ICH B}</span>, ∩{IM}=<span class="hl">{I}</span>, ∩{FCHB}=<span class="hl">{CHB}</span>, …</td><td>+ <span class="hl">ICHB, I, CHB</span></td></tr>
+      </table>
+      <div class="step-result">Na konci C = všetky intenty kontextu (vrátane ∅ a celého IMFCHB)</div>
+    </div>
+
+    <div class="calc-card">
+      <h2>Rice-Siff – inicializácia a Jaccard vzdialenosti</h2>
+      <p class="mini-lbl">Objekty a,b,c,d,e,g (bez h). Vzdialenosť s = 1 − |Y₁∩Y₂| / |Y₁∪Y₂|</p>
+      <h3>Krok 1 — Inicializácia D: pre každý objekt b vypočítaj (↓↑({b}), ↑({b}))</h3>
+      <table class="calc-tbl">
+        <tr><th>Objekt b</th><th>↑({b}) = intent</th><th>↓(intent) = extent</th><th>Startovací koncept C_b</th></tr>
+        <tr><td>a</td><td>{I, M}</td><td>{a, d, g}</td><td class="hl">({a,d,g}, {I,M})</td></tr>
+        <tr><td>b</td><td>{M, F}</td><td>{b, d, e, g}</td><td class="hl">({b,d,e,g}, {M,F})</td></tr>
+        <tr><td>c</td><td>{F, CH, B}</td><td>{c, d, e}</td><td class="hl">({c,d,e}, {F,CH,B})</td></tr>
+        <tr><td>d</td><td>{I, M, F, CH, B}</td><td>{d}</td><td class="hl">({d}, {IMFCHB})</td></tr>
+        <tr><td>e</td><td>{M, F, CH, B}</td><td>{d, e}</td><td class="hl">({d,e}, {MFCHB})</td></tr>
+        <tr><td>g</td><td>{I, M, F}</td><td>{d, g}</td><td class="hl">({d,g}, {IMF})</td></tr>
+      </table>
+      <h3>Krok 2 — Jaccard vzdialenosti medzi pármi konceptov</h3>
+      <table class="calc-tbl">
+        <tr><th>Dvojica</th><th>Y₁ (intent)</th><th>Y₂ (intent)</th><th>|Y₁ ∩ Y₂|</th><th>|Y₁ ∪ Y₂|</th><th>s = 1 − (∩/∪)</th></tr>
+        <tr><td>C_a , C_b</td><td>{I,M}</td><td>{M,F}</td><td>1 &nbsp;({M})</td><td>3</td><td>1−1/3 = <span class="hl">0.667</span></td></tr>
+        <tr><td>C_a , C_c</td><td>{I,M}</td><td>{F,CH,B}</td><td>0</td><td>5</td><td>1−0/5 = <span class="hl">1.000</span></td></tr>
+        <tr><td>C_b , C_e</td><td>{M,F}</td><td>{MFCHB}</td><td>2 &nbsp;({M,F})</td><td>4</td><td>1−2/4 = <span class="hl">0.500</span></td></tr>
+        <tr><td>C_c , C_e</td><td>{F,CH,B}</td><td>{MFCHB}</td><td>3 &nbsp;({F,CH,B})</td><td>4</td><td>1−3/4 = <span class="hl">0.250</span></td></tr>
+        <tr><td>C_d , C_e</td><td>{IMFCHB}</td><td>{MFCHB}</td><td>4 &nbsp;({MFCHB})</td><td>5</td><td>1−4/5 = <span style="color:#f59e0b;font-weight:700">0.200 ← MIN!</span></td></tr>
+      </table>
+      <h3>Krok 3 — Zlúčenie páru s minimálnou vzdialenosťou</h3>
+      <table class="calc-tbl">
+        <tr><th>Akcia</th><th>Detail</th></tr>
+        <tr><td>Spájame</td><td>C_d ({d},{IMFCHB}) a C_e ({d,e},{MFCHB})</td></tr>
+        <tr><td>Nový intent</td><td>Y₁ ∩ Y₂ = {IMFCHB} ∩ {MFCHB} = <span class="hl">{MFCHB}</span></td></tr>
+        <tr><td>Nový extent</td><td>↓({MFCHB}) = <span class="hl">{d, e}</span></td></tr>
+        <tr><td>Nový koncept</td><td class="hl">({d,e}, {MFCHB})</td></tr>
+        <tr><td>D aktualizácia</td><td>Vymaž C_d a C_e, pridaj nový → |D| : 6 → 5</td></tr>
+      </table>
+      <div class="step-result">Po každej iterácii |D| klesne o 1. Pokračuj kým |D| = 1.</div>
+    </div>
+  </div>
 </div>
 
 <!-- ===== SECTION 2 ===== -->
@@ -413,6 +614,7 @@ return C</pre>
   <div class="view-toggle">
     <button class="view-btn active" onclick="toggleView(2,'formula',this)">📐 Vzorce</button>
     <button class="view-btn" onclick="toggleView(2,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+    <button class="view-btn" onclick="toggleView(2,'calc',this)">🔢 Výpočty</button>
   </div>
   <div class="formula-view" id="fv-2">
     <div class="card">
@@ -494,6 +696,65 @@ return C</pre>
       <div class="key-point">$s = 1 - |X_1 \cap X_2| / |X_1 \cup X_2|$ — spájame koncepty, ktoré majú podobné skupiny objektov (nie podobné atribúty). Dôvod: pre faktorizáciu je dôležité, ktoré objekty sú v rovnakom faktore, nie ktoré atribúty.</div>
     </div>
   </div>
+
+  <div class="calc-view" id="cv-2">
+
+    <div class="calc-card">
+      <h2>Faktorizácia – booleovský súčin</h2>
+      <p class="mini-lbl">R = R₁ ∘ R₂ &nbsp; R(b,a) = ∨ᶠ { R₁(b,f) ∧ R₂(f,a) } &nbsp; Každý faktor f = jeden formálny koncept</p>
+      <h3>Krok 1 — pôvodná matica R (hľadáme bloky jedničiek)</h3>
+      <table class="calc-tbl">
+        <tr><th>R</th><th>atr 1</th><th>atr 2</th><th>atr 3</th><th>atr 4</th></tr>
+        <tr><td>a</td><td class="hl">1</td><td class="hl">1</td><td></td><td></td></tr>
+        <tr><td>b</td><td class="hl">1</td><td class="hl">1</td><td></td><td></td></tr>
+        <tr><td>c</td><td></td><td></td><td class="hl">1</td><td class="hl">1</td></tr>
+        <tr><td>d</td><td></td><td></td><td class="hl">1</td><td class="hl">1</td></tr>
+      </table>
+      <h3>Krok 2 — identifikujeme 2 koncepty-faktory</h3>
+      <table class="calc-tbl">
+        <tr><th>Faktor</th><th>Koncept (extent, intent)</th><th>R₁: objekt → faktor</th><th>R₂: faktor → atribút</th></tr>
+        <tr><td class="hl">f₁</td><td>({a,b}, {1,2})</td><td>R₁(a,f₁)=1, R₁(b,f₁)=1</td><td>R₂(f₁,1)=1, R₂(f₁,2)=1</td></tr>
+        <tr><td class="hl">f₂</td><td>({c,d}, {3,4})</td><td>R₁(c,f₂)=1, R₁(d,f₂)=1</td><td>R₂(f₂,3)=1, R₂(f₂,4)=1</td></tr>
+      </table>
+      <h3>Krok 3 — overenie R(b,a) = ∨ { R₁(b,f) ∧ R₂(f,a) } pre každé f</h3>
+      <table class="calc-tbl">
+        <tr><th>R(b,a)</th><th>cez f₁: R₁(b,f₁) ∧ R₂(f₁,a)</th><th>cez f₂: R₁(b,f₂) ∧ R₂(f₂,a)</th><th>∨ výsledok</th><th>Správne?</th></tr>
+        <tr><td>R(a,1)</td><td>1 ∧ 1 = 1</td><td>0 ∧ 0 = 0</td><td class="hl">1∨0 = 1</td><td class="hl">✓ (má byť 1)</td></tr>
+        <tr><td>R(a,3)</td><td>1 ∧ 0 = 0</td><td>0 ∧ 1 = 0</td><td class="hl">0∨0 = 0</td><td class="hl">✓ (má byť 0)</td></tr>
+        <tr><td>R(c,3)</td><td>0 ∧ 0 = 0</td><td>1 ∧ 1 = 1</td><td class="hl">0∨1 = 1</td><td class="hl">✓ (má byť 1)</td></tr>
+        <tr><td>R(b,4)</td><td>1 ∧ 0 = 0</td><td>0 ∧ 1 = 0</td><td class="hl">0∨0 = 0</td><td class="hl">✓ (má byť 0)</td></tr>
+      </table>
+      <div class="step-result">2 faktory namiesto 8 jedničiek — kompresia funguje!</div>
+    </div>
+
+    <div class="calc-card">
+      <h2>Greedy SCP – trasovanie</h2>
+      <p class="mini-lbl">a→{1,2,3} · b→{2,3,5} · c→{3,4} · d→{1,2,4} · e→{3,4,5} · f→{2,3} &nbsp; M = všetky (obj,atr) páry kde je ×</p>
+      <h3>Iterácia 1 — hľadáme koncept, ktorý pokryje najviac párov z U</h3>
+      <table class="calc-tbl">
+        <tr><th>Kandidátny koncept</th><th>Páry v X×Y</th><th>Pokrytých z U</th></tr>
+        <tr><td>({a,b,f}, {2,3})</td><td>(a,2)(a,3)(b,2)(b,3)(f,2)(f,3)</td><td class="hl">6 ← MAX → vyber!</td></tr>
+        <tr><td>({c,e}, {3,4})</td><td>(c,3)(c,4)(e,3)(e,4)</td><td>4</td></tr>
+        <tr><td>({a,d}, {1,2})</td><td>(a,1)(a,2)(d,1)(d,2)</td><td>4</td></tr>
+        <tr><td>({a}, {1,2,3})</td><td>(a,1)(a,2)(a,3)</td><td>3</td></tr>
+      </table>
+      <p style="color:#bfdbfe;font-size:.82rem;margin:.3rem 0">→ Vybrali sme ({a,b,f},{2,3}). C = { ({a,b,f},{2,3}) }</p>
+      <h3>U po iterácii 1 — vymazáme pokryté páry</h3>
+      <table class="calc-tbl">
+        <tr><th>Vymazané</th><th>Zostatok U</th></tr>
+        <tr><td>(a,2)(a,3)(b,2)(b,3)(f,2)(f,3)</td><td class="hl">(a,1)(b,5)(c,3)(c,4)(d,1)(d,2)(d,4)(e,3)(e,4)(e,5)</td></tr>
+      </table>
+      <h3>Iterácia 2 — hľadáme max pokrytie z nového U</h3>
+      <table class="calc-tbl">
+        <tr><th>Kandidátny koncept</th><th>Pokrytých z U</th></tr>
+        <tr><td>({c,e}, {3,4})</td><td class="hl">4 — (c,3)(c,4)(e,3)(e,4) ← MAX → vyber!</td></tr>
+        <tr><td>({d}, {1,2,4})</td><td>3 — (d,1)(d,2)(d,4)</td></tr>
+        <tr><td>({b,e}, {5})</td><td>2 — (b,5)(e,5)</td></tr>
+      </table>
+      <p style="color:#bfdbfe;font-size:.82rem;margin:.3rem 0">→ Vybrali sme ({c,e},{3,4}). Pokračuj kým U = ∅.</p>
+      <div class="step-result">C = { ({a,b,f},{2,3}), ({c,e},{3,4}), … } — greedy minimálne pokrytie kontextu R</div>
+    </div>
+  </div>
 </div>
 
 <!-- ===== SECTION 3 ===== -->
@@ -501,6 +762,7 @@ return C</pre>
   <div class="view-toggle">
     <button class="view-btn active" onclick="toggleView(3,'formula',this)">📐 Vzorce</button>
     <button class="view-btn" onclick="toggleView(3,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+    <button class="view-btn" onclick="toggleView(3,'calc',this)">🔢 Výpočty</button>
   </div>
   <div class="formula-view" id="fv-3">
     <div class="card">
@@ -573,6 +835,90 @@ return C</pre>
       <div class="key-point">Galoisova konexia platí aj tu! ↑ a ↓ sú navzájom „adjungované" – symetria zachovaná aj vo fuzzy svete.</div>
     </div>
   </div>
+
+  <div class="calc-view" id="cv-3">
+
+    <div class="calc-card">
+      <h2>λ-rez fuzzy tabuľky</h2>
+      <p class="mini-lbl">λ-rez: bunka ≥ λ → ×, inak prázdno. Vznikne klasický binárny kontext.</p>
+      <h3>Fuzzy hodnoty r(b, a) — referenčná tabuľka</h3>
+      <table class="calc-tbl">
+        <tr><th>Obj.</th><th>M</th><th>F</th><th>B</th><th>CH</th><th>I</th></tr>
+        <tr><td>a</td><td>1.0</td><td>0.8</td><td>0.5</td><td>0.5</td><td>1.0</td></tr>
+        <tr><td>b</td><td>0.2</td><td>0.0</td><td>0.7</td><td>1.0</td><td>0.5</td></tr>
+        <tr><td>c</td><td>0.9</td><td>0.6</td><td>1.0</td><td>0.8</td><td>0.7</td></tr>
+        <tr><td>d</td><td>1.0</td><td>0.8</td><td>0.5</td><td>0.4</td><td>1.0</td></tr>
+        <tr><td>e</td><td>0.5</td><td>0.6</td><td>1.0</td><td>1.0</td><td>0.4</td></tr>
+        <tr><td>f</td><td>0.8</td><td>1.0</td><td>1.0</td><td>1.0</td><td>0.9</td></tr>
+      </table>
+      <h3>λ = 0.8 rez — bunka ≥ 0.8 dostane ×</h3>
+      <table class="calc-tbl">
+        <tr><th>Obj.</th><th>M ≥0.8?</th><th>F ≥0.8?</th><th>B ≥0.8?</th><th>CH ≥0.8?</th><th>I ≥0.8?</th><th>Výsledné atribúty</th></tr>
+        <tr><td>a</td><td class="hl">× (1.0)</td><td class="hl">× (0.8)</td><td class="bad">— (0.5)</td><td class="bad">— (0.5)</td><td class="hl">× (1.0)</td><td class="hl">{M, F, I}</td></tr>
+        <tr><td>b</td><td class="bad">— (0.2)</td><td class="bad">— (0.0)</td><td class="bad">— (0.7)</td><td class="hl">× (1.0)</td><td class="bad">— (0.5)</td><td class="hl">{CH}</td></tr>
+        <tr><td>c</td><td class="hl">× (0.9)</td><td class="bad">— (0.6)</td><td class="hl">× (1.0)</td><td class="hl">× (0.8)</td><td class="bad">— (0.7)</td><td class="hl">{M, B, CH}</td></tr>
+        <tr><td>d</td><td class="hl">× (1.0)</td><td class="hl">× (0.8)</td><td class="bad">— (0.5)</td><td class="bad">— (0.4)</td><td class="hl">× (1.0)</td><td class="hl">{M, F, I}</td></tr>
+        <tr><td>e</td><td class="bad">— (0.5)</td><td class="bad">— (0.6)</td><td class="hl">× (1.0)</td><td class="hl">× (1.0)</td><td class="bad">— (0.4)</td><td class="hl">{B, CH}</td></tr>
+        <tr><td>f</td><td class="hl">× (0.8)</td><td class="hl">× (1.0)</td><td class="hl">× (1.0)</td><td class="hl">× (1.0)</td><td class="hl">× (0.9)</td><td class="hl">{M, F, B, CH, I}</td></tr>
+      </table>
+      <div class="step-result">λ=0.8 rez = klasický kontext s najistejšími vzťahmi ≥ 80%</div>
+    </div>
+
+    <div class="calc-card">
+      <h2>Výpočet ↑(X) — jednostranné fuzzy</h2>
+      <p class="mini-lbl">↑(X)(a) = min{ r(b,a) | b∈X } — berieme MINIMUM cez objekty skupiny pre každý atribút</p>
+      <h3>↑({a, d}) — fuzzy intent skupiny {a, d}</h3>
+      <table class="calc-tbl">
+        <tr><th>Atribút a</th><th>r(a, a)</th><th>r(d, a)</th><th>min = ↑({a,d})(a)</th><th>Poznámka</th></tr>
+        <tr><td>M</td><td>1.0</td><td>1.0</td><td class="hl">1.0</td><td>oba majú plný M</td></tr>
+        <tr><td>F</td><td>0.8</td><td>0.8</td><td class="hl">0.8</td><td>rovnaké</td></tr>
+        <tr><td>B</td><td>0.5</td><td>0.5</td><td class="hl">0.5</td><td>rovnaké</td></tr>
+        <tr><td>CH</td><td>0.5</td><td>0.4</td><td class="hl">0.4</td><td>d je slabší článok!</td></tr>
+        <tr><td>I</td><td>1.0</td><td>1.0</td><td class="hl">1.0</td><td>oba majú plný I</td></tr>
+      </table>
+      <div class="step-result">↑({a, d}) = {M/1.0, F/0.8, B/0.5, CH/0.4, I/1.0}</div>
+    </div>
+
+    <div class="calc-card">
+      <h2>Výpočet ↓(g) — jednostranné fuzzy</h2>
+      <p class="mini-lbl">↓(g) = { b∈B | ∀a: g(a) ≤ r(b,a) } — objekt b patrí do ↓(g) ak spĺňa KAŽDÚ požiadavku profilu g</p>
+      <p style="color:#bfdbfe;font-size:.82rem;margin-bottom:.5rem">Profil g = {M/0.8, F/0.6, B/0.5, CH/0.4, I/0.9}</p>
+      <table class="calc-tbl">
+        <tr><th>Obj.</th><th>M: 0.8≤r?</th><th>F: 0.6≤r?</th><th>B: 0.5≤r?</th><th>CH: 0.4≤r?</th><th>I: 0.9≤r?</th><th>∈ ↓(g)?</th></tr>
+        <tr>
+          <td>a</td>
+          <td class="hl">0.8≤1.0 ✓</td><td class="hl">0.6≤0.8 ✓</td><td class="hl">0.5≤0.5 ✓</td><td class="hl">0.4≤0.5 ✓</td><td class="hl">0.9≤1.0 ✓</td>
+          <td class="hl">✓ ÁNO</td>
+        </tr>
+        <tr>
+          <td>b</td>
+          <td class="bad">0.8≤0.2? ✗</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          <td class="bad">✗ NIE</td>
+        </tr>
+        <tr>
+          <td>c</td>
+          <td class="hl">0.8≤0.9 ✓</td><td class="hl">0.6≤0.6 ✓</td><td class="hl">0.5≤1.0 ✓</td><td class="hl">0.4≤0.8 ✓</td><td class="bad">0.9≤0.7? ✗</td>
+          <td class="bad">✗ NIE — I chýba</td>
+        </tr>
+        <tr>
+          <td>d</td>
+          <td class="hl">0.8≤1.0 ✓</td><td class="hl">0.6≤0.8 ✓</td><td class="hl">0.5≤0.5 ✓</td><td class="hl">0.4≤0.4 ✓</td><td class="hl">0.9≤1.0 ✓</td>
+          <td class="hl">✓ ÁNO</td>
+        </tr>
+        <tr>
+          <td>e</td>
+          <td class="bad">0.8≤0.5? ✗</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          <td class="bad">✗ NIE</td>
+        </tr>
+        <tr>
+          <td>f</td>
+          <td class="hl">0.8≤0.8 ✓</td><td class="hl">0.6≤1.0 ✓</td><td class="hl">0.5≤1.0 ✓</td><td class="hl">0.4≤1.0 ✓</td><td class="hl">0.9≤0.9 ✓</td>
+          <td class="hl">✓ ÁNO</td>
+        </tr>
+      </table>
+      <div class="step-result">↓(g) = {a, d, f}</div>
+    </div>
+  </div>
 </div>
 
 <!-- ===== SECTION 4 ===== -->
@@ -580,6 +926,7 @@ return C</pre>
   <div class="view-toggle">
     <button class="view-btn active" onclick="toggleView(4,'formula',this)">📐 Vzorce</button>
     <button class="view-btn" onclick="toggleView(4,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+    <button class="view-btn" onclick="toggleView(4,'calc',this)">🔢 Výpočty</button>
   </div>
   <div class="formula-view" id="fv-4">
     <div class="card">
@@ -673,6 +1020,70 @@ return C</pre>
       <p>Adjungovaný pár je teda <strong>kľúčom</strong> k dôkazu – bez neho by Galoisova konexia nefungovala.</p>
     </div>
   </div>
+
+  <div class="calc-view" id="cv-4">
+
+    <div class="calc-card">
+      <h2>T-normy (⊗ = fuzzy AND) — porovnávacia tabuľka</h2>
+      <p class="mini-lbl">Gödel: min(x,y) &nbsp;·&nbsp; Product: x·y &nbsp;·&nbsp; Łukasiewicz: max(x+y−1, 0) &nbsp;&nbsp; Poradie prísnosti: Łuk ≤ Prod ≤ Göd</p>
+      <table class="calc-tbl">
+        <tr><th>x</th><th>y</th><th>Gödel: min(x,y)</th><th>Product: x·y</th><th>Łukasiewicz: max(x+y−1, 0)</th></tr>
+        <tr><td>0.7</td><td>0.4</td><td class="hl">0.4</td><td class="hl">0.28</td><td class="hl">max(0.1, 0) = 0.1</td></tr>
+        <tr><td>0.8</td><td>0.8</td><td class="hl">0.8 (nezmenší sa!)</td><td class="hl">0.64</td><td class="hl">max(0.6, 0) = 0.6</td></tr>
+        <tr><td>0.5</td><td>0.6</td><td class="hl">0.5</td><td class="hl">0.30</td><td class="hl">max(0.1, 0) = 0.1</td></tr>
+        <tr><td>0.4</td><td>0.3</td><td class="hl">0.3</td><td class="hl">0.12</td><td class="hl">max(−0.3, 0) = 0</td></tr>
+      </table>
+      <p style="color:#bfdbfe;font-size:.82rem;margin-top:.4rem">Gödel: výsledok = najslabší článok. Product: násobenie pravdepodobností. Łukasiewicz: prísny — ak x+y ≤ 1 → výsledok = 0.</p>
+    </div>
+
+    <div class="calc-card">
+      <h2>Fuzzy implikácie (→) — porovnávacia tabuľka</h2>
+      <p class="mini-lbl">Gödel: (x≤y → 1, inak y) &nbsp;·&nbsp; Product: (x≤y → 1, inak y/x) &nbsp;·&nbsp; Łukasiewicz: min(1−x+y, 1)</p>
+      <table class="calc-tbl">
+        <tr><th>x</th><th>y</th><th>x ≤ y?</th><th>Gödel</th><th>Product</th><th>Łukasiewicz</th></tr>
+        <tr><td>0.8</td><td>0.5</td><td class="bad">NIE (x&gt;y)</td><td class="hl">→ y = 0.5</td><td class="hl">→ y/x = 0.5/0.8 = 0.625</td><td class="hl">min(0.7, 1) = 0.7</td></tr>
+        <tr><td>0.3</td><td>0.7</td><td class="hl">ÁNO (x≤y)</td><td class="hl">1</td><td class="hl">1</td><td class="hl">min(1.4, 1) = 1</td></tr>
+        <tr><td>0.9</td><td>0.5</td><td class="bad">NIE (x&gt;y)</td><td class="hl">→ 0.5</td><td class="hl">→ 0.5/0.9 ≈ 0.556</td><td class="hl">min(0.6, 1) = 0.6</td></tr>
+        <tr><td>1.0</td><td>0.4</td><td class="bad">NIE (x&gt;y)</td><td class="hl">→ 0.4</td><td class="hl">→ 0.4/1 = 0.4</td><td class="hl">min(0.4, 1) = 0.4</td></tr>
+        <tr><td>0.5</td><td>0.5</td><td class="hl">ÁNO (x=y)</td><td class="hl">1</td><td class="hl">1</td><td class="hl">min(1, 1) = 1</td></tr>
+      </table>
+      <p style="color:#bfdbfe;font-size:.82rem;margin-top:.4rem">Pravidlo: ak x ≤ y → výsledok VŽDY 1 (podmienka splnená). Ak x &gt; y → stupeň nesplnenia.</p>
+      <h3>Overenie adjungovaného páru: x⊗y ≤ z ⟺ x ≤ (y→z)</h3>
+      <table class="calc-tbl">
+        <tr><th>T-norma</th><th>x, y, z</th><th>Ľavá: x⊗y ≤ z?</th><th>Pravá: x ≤ y→z?</th><th>Zhodné?</th></tr>
+        <tr><td>Gödel</td><td>0.7, 0.6, 0.4</td><td>min(0.7,0.6)=0.6 ≤ 0.4? <span class="bad">NIE</span></td><td>0.7 ≤ (0.6→0.4)=0.4? <span class="bad">NIE</span></td><td class="hl">✓ oba NIE</td></tr>
+        <tr><td>Łukasiewicz</td><td>0.7, 0.6, 0.4</td><td>max(0.3,0)=0.3 ≤ 0.4? <span class="hl">ÁNO</span></td><td>0.7 ≤ min(0.8,1)=0.8? <span class="hl">ÁNO</span></td><td class="hl">✓ oba ÁNO</td></tr>
+      </table>
+    </div>
+
+    <div class="calc-card">
+      <h2>Bělohlávkov ↑(f) — výpočet krok za krokom</h2>
+      <p class="mini-lbl">↑(f)(a) = ∧ᵦ { f(b) → r(b,a) } = MINIMUM implikácií cez všetky objekty · Gödel implikácia</p>
+      <p style="color:#bfdbfe;font-size:.82rem;margin-bottom:.5rem">Fuzzy extent: f = {a/0.8, d/0.5, b,c,e,f = 0}</p>
+      <h3>↑(f)(CH) — do akej miery skupina f zdieľa CH?</h3>
+      <table class="calc-tbl">
+        <tr><th>Obj. b</th><th>f(b)</th><th>r(b, CH)</th><th>f(b) → r(b,CH) &nbsp;[Gödel]</th><th>Vysvetlenie</th></tr>
+        <tr><td>a</td><td>0.8</td><td>0.5</td><td class="bad">0.5</td><td>0.8&gt;0.5 → vráť r = 0.5</td></tr>
+        <tr><td>b</td><td>0</td><td>1.0</td><td class="hl">1</td><td>0≤1 → vráť 1 (nulový člen nevadí)</td></tr>
+        <tr><td>c</td><td>0</td><td>0.8</td><td class="hl">1</td><td>0≤0.8 → vráť 1</td></tr>
+        <tr><td>d</td><td>0.5</td><td>0.4</td><td class="bad">0.4</td><td>0.5&gt;0.4 → vráť r = 0.4 ← slabší!</td></tr>
+        <tr><td>e</td><td>0</td><td>1.0</td><td class="hl">1</td><td>0≤1 → vráť 1</td></tr>
+        <tr><td>f</td><td>0</td><td>1.0</td><td class="hl">1</td><td>0≤1 → vráť 1</td></tr>
+        <tr style="font-weight:700"><td colspan="3">∧ = minimum všetkých</td><td class="hl" style="background:#0d2a0d;color:#4ade80">min(0.5, 1, 1, 0.4, 1, 1) = 0.4</td><td>d je slabší článok!</td></tr>
+      </table>
+      <div class="step-result">↑(f)(CH) = 0.4</div>
+
+      <h3>↑(f)(M) — rýchly výpočet</h3>
+      <table class="calc-tbl">
+        <tr><th>Obj. b</th><th>f(b)</th><th>r(b, M)</th><th>f(b) → r(b,M) &nbsp;[Gödel]</th></tr>
+        <tr><td>a</td><td>0.8</td><td>1.0</td><td class="hl">1 &nbsp;(0.8≤1.0)</td></tr>
+        <tr><td>d</td><td>0.5</td><td>1.0</td><td class="hl">1 &nbsp;(0.5≤1.0)</td></tr>
+        <tr><td>ostatní</td><td>0</td><td>≥0</td><td class="hl">1 &nbsp;(0≤r vždy)</td></tr>
+        <tr style="font-weight:700"><td colspan="3">∧ = minimum</td><td class="hl" style="background:#0d2a0d;color:#4ade80">min(1,1,…) = 1.0</td></tr>
+      </table>
+      <div class="step-result">↑(f)(M) = 1.0 — všetky objekty majú M dosť (r(b,M) ≥ f(b) pre každé b)</div>
+    </div>
+  </div>
 </div>
 
 <!-- ===== SECTION 5 ===== -->
@@ -680,6 +1091,7 @@ return C</pre>
   <div class="view-toggle">
     <button class="view-btn active" onclick="toggleView(5,'formula',this)">📐 Vzorce</button>
     <button class="view-btn" onclick="toggleView(5,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+    <button class="view-btn" onclick="toggleView(5,'calc',this)">🔢 Výpočty</button>
   </div>
   <div class="formula-view" id="fv-5">
     <div class="card">
@@ -729,6 +1141,61 @@ return C</pre>
       </ul>
     </div>
   </div>
+
+  <div class="calc-view" id="cv-5">
+
+    <div class="calc-card">
+      <h2>Overenie puta β — dve podmienky</h2>
+      <p class="mini-lbl">β ∈ Bond(C₁,C₂) ⟺ každý riadok je intent C₂  AND  každý stĺpec je extent C₁</p>
+      <table class="calc-tbl">
+        <tr><th>Podmienka</th><th>Čo overujeme</th><th>Postup overenia</th><th>Interpretácia</th></tr>
+        <tr>
+          <td class="hl">1 — Riadky</td>
+          <td>∀b∈B₁: β(b,−) ∈ Int(C₂)</td>
+          <td>Pre každé b: over ↓_{C₂}(↑_{C₂}(β(b,−))) = β(b,−)</td>
+          <td>Zamerania každého objektu tvoria "uzavretú skupinu" v C₂</td>
+        </tr>
+        <tr>
+          <td class="hl">2 — Stĺpce</td>
+          <td>∀a∈A₂: β(−,a) ∈ Ext(C₁)</td>
+          <td>Pre každé a: over ↑_{C₁}(↓_{C₁}(β(−,a))) = β(−,a)</td>
+          <td>Objekty každého zamerania tvoria "uzavretú skupinu" v C₁</td>
+        </tr>
+      </table>
+      <h3>Príklad: C₁=(Študenti, Predmety, r₁), C₂=(ŠP, Zamerania, r₂), β ⊆ Študenti × Zamerania</h3>
+      <table class="calc-tbl">
+        <tr><th>Overenie</th><th>Vstup</th><th>Výpočet</th><th>Výsledok</th></tr>
+        <tr>
+          <td>Podmienka 1 — riadok Adama</td>
+          <td>β(Adam, −) = {STEM, Analytické}</td>
+          <td>↓_{C₂}(↑_{C₂}({STEM, Analytické})) =? {STEM, Analytické}</td>
+          <td class="hl">Ak = → ✓ intent C₂</td>
+        </tr>
+        <tr>
+          <td>Podmienka 2 — stĺpec STEM</td>
+          <td>β(−, STEM) = {Adam, Eva}</td>
+          <td>↑_{C₁}(↓_{C₁}({Adam, Eva})) =? {Adam, Eva}</td>
+          <td class="hl">Ak = → ✓ extent C₁</td>
+        </tr>
+      </table>
+      <div class="step-result">β je puto ⟺ obe podmienky splnené pre VŠETKY riadky a VŠETKY stĺpce</div>
+    </div>
+
+    <div class="calc-card">
+      <h2>Odvodenie rigorózneho operátora ↓(g₂)(c₁)</h2>
+      <p class="mini-lbl">Kľúčové identity: &nbsp; a→∧ᵢbᵢ = ∧ᵢ(a→bᵢ) &nbsp;·&nbsp; a→(b→c) = (a⊗b)→c</p>
+      <table class="calc-tbl">
+        <tr><th>Krok</th><th>Výraz</th><th>Použitá identita / pravidlo</th></tr>
+        <tr><td>1</td><td>↓(g₂)(c₁) = ∧_{a₂} (g₂(a₂) → β(c₁, a₂))</td><td>definícia rigorózneho ↓</td></tr>
+        <tr><td>2</td><td>= ∧_{a₂} (g₂(a₂) → ∧_{a₁}(g₁(a₁) → r₁(c₁,a₁)))</td><td>rozvinutie β(c₁,a₂) = ↑_{C₁}(g₁)(a₁)</td></tr>
+        <tr><td>3</td><td>= ∧_{a₂}∧_{a₁} (g₂(a₂) → (g₁(a₁) → r₁(c₁,a₁)))</td><td class="hl">a → ∧ᵢbᵢ = ∧ᵢ(a→bᵢ)</td></tr>
+        <tr><td>4</td><td>= ∧_{a₁,a₂} ((g₂(a₂) ⊗ g₁(a₁)) → r₁(c₁,a₁))</td><td class="hl">a → (b→c) = (a⊗b) → c</td></tr>
+        <tr><td>5</td><td>= ↓_{C₂→C₁}(g₁⊗g₂)(c₁) ✓</td><td>definícia rigorózneho direktného súčinu</td></tr>
+      </table>
+      <p style="color:#bfdbfe;font-size:.82rem;margin-top:.4rem">Identity implikácií v krokoch 3 a 4 sú kľúčové — bez nich by odvodenie nefungovalo.</p>
+      <div class="step-result">Každý krok je ekvivalentná transformácia → identity garantujú správnosť celého odvodenia</div>
+    </div>
+  </div>
 </div>
 
 <!-- ===== SECTION 6 ===== -->
@@ -736,6 +1203,7 @@ return C</pre>
   <div class="view-toggle">
     <button class="view-btn active" onclick="toggleView(6,'formula',this)">📐 Vzorce</button>
     <button class="view-btn" onclick="toggleView(6,'explain',this)">💬 Vysvetlenie po ľudsky</button>
+    <button class="view-btn" onclick="toggleView(6,'calc',this)">🔢 Výpočty</button>
   </div>
   <div class="formula-view" id="fv-6">
     <div class="card">
@@ -828,6 +1296,79 @@ return C</pre>
       </div>
     </div>
   </div>
+
+  <div class="calc-view" id="cv-6">
+
+    <div class="calc-card">
+      <h2>Rigorózny vs Benevolentný ↓(g)(b) — porovnávacia tabuľka</h2>
+      <p class="mini-lbl">Profil g = {M/0.6, F/0.8, B/0.5} · Gödel (⊗=min, →=Gödel)</p>
+      <p style="color:#bfdbfe;font-size:.82rem;margin-bottom:.5rem">
+        <span class="hl">Rigorózny</span>: ↓(g)(b) = min{ g(a) → r(b,a) } — MUSÍ spĺňať každú podmienku (AND logika)<br>
+        <span class="hl">Benevolentný</span>: ↓(g)(b) = max{ g(a) ⊗ r(b,a) } — stačí jedna silná stránka (OR logika)
+      </p>
+      <h3>Objekt a: r(a,M)=1.0, r(a,F)=0.8, r(a,B)=0.5</h3>
+      <table class="calc-tbl">
+        <tr><th>Atribút a</th><th>g(a)</th><th>r(a,a)</th><th>Rigorózny: g(a)→r [Gödel]</th><th>Benevolentný: g(a)⊗r [Gödel=min]</th></tr>
+        <tr><td>M</td><td>0.6</td><td>1.0</td><td class="hl">0.6≤1.0 → 1</td><td class="hl">min(0.6,1.0) = 0.6</td></tr>
+        <tr><td>F</td><td>0.8</td><td>0.8</td><td class="hl">0.8≤0.8 → 1</td><td class="hl">min(0.8,0.8) = 0.8</td></tr>
+        <tr><td>B</td><td>0.5</td><td>0.5</td><td class="hl">0.5≤0.5 → 1</td><td class="hl">min(0.5,0.5) = 0.5</td></tr>
+        <tr style="font-weight:700"><td colspan="3">Výsledok</td><td class="hl">min(1,1,1) = <strong>1.0</strong></td><td class="hl">max(0.6,0.8,0.5) = <strong>0.8</strong></td></tr>
+      </table>
+      <h3>Objekt b: r(b,M)=0.2, r(b,F)=0.0, r(b,B)=0.7</h3>
+      <table class="calc-tbl">
+        <tr><th>Atribút a</th><th>g(a)</th><th>r(b,a)</th><th>Rigorózny: g(a)→r [Gödel]</th><th>Benevolentný: g(a)⊗r [Gödel=min]</th></tr>
+        <tr><td>M</td><td>0.6</td><td>0.2</td><td class="bad">0.6&gt;0.2 → 0.2</td><td class="bad">min(0.6,0.2) = 0.2</td></tr>
+        <tr><td>F</td><td>0.8</td><td>0.0</td><td class="bad">0.8&gt;0.0 → 0 ← ZRUINUJE!</td><td class="bad">min(0.8,0.0) = 0</td></tr>
+        <tr><td>B</td><td>0.5</td><td>0.7</td><td class="hl">0.5≤0.7 → 1</td><td class="hl">min(0.5,0.7) = 0.5</td></tr>
+        <tr style="font-weight:700"><td colspan="3">Výsledok</td><td class="bad">min(0.2, 0, 1) = <strong>0</strong> ← jedno nula = celý výsledok 0!</td><td class="hl">max(0.2, 0, 0.5) = <strong>0.5</strong></td></tr>
+      </table>
+      <div class="step-result">b: Rigorózny=0 (nevyhovuje), Benevolentný=0.5 (čiastočne vyhovuje cez B)</div>
+    </div>
+
+    <div class="calc-card">
+      <h2>Benevolentný direktný súčin β°(b₁, b₂)</h2>
+      <p class="mini-lbl">β°(b₁,b₂) = ∨_{a₁,a₂} E(a₁,a₂) ⊗ r₁(b₁,a₁) ⊗ r₂(b₂,a₂) · Gödel ⊗=min</p>
+      <p style="color:#bfdbfe;font-size:.82rem;margin-bottom:.5rem">b₁=Adam, b₂=IT-ŠP · E(mat,STEM)=0.9, E(fyz,STEM)=0.7 · r₁(Adam,mat)=0.8, r₁(Adam,fyz)=0.6 · r₂(IT,STEM)=1</p>
+      <table class="calc-tbl">
+        <tr><th>Dvojica (a₁, a₂)</th><th>E(a₁,a₂)</th><th>r₁(Adam,a₁)</th><th>r₂(IT,a₂)</th><th>⊗ všetkých = min(E,r₁,r₂)</th></tr>
+        <tr><td>(mat, STEM)</td><td>0.9</td><td>0.8</td><td>1.0</td><td class="hl">min(0.9, 0.8, 1.0) = 0.8</td></tr>
+        <tr><td>(fyz, STEM)</td><td>0.7</td><td>0.6</td><td>1.0</td><td class="hl">min(0.7, 0.6, 1.0) = 0.6</td></tr>
+        <tr><td>ostatné dvojice</td><td colspan="3">E ≈ 0 pre iné kombinácie predmetu a zamerania</td><td>≈ 0</td></tr>
+        <tr style="font-weight:700"><td colspan="4">∨ = maximum (benevolentný hľadá NAJLEPŠIU cestu)</td><td class="hl" style="background:#0d2a0d;color:#4ade80">max(0.8, 0.6, …) = 0.8</td></tr>
+      </table>
+      <div class="step-result">β°(Adam, IT) = 0.8 — Adam vyhovuje IT programu na 80% (cez cestu matematika→STEM)</div>
+    </div>
+
+    <div class="calc-card">
+      <h2>Modularita — rigorózny vs benevolentný</h2>
+      <p class="mini-lbl">E = E₁ ∨ E₂ (STEM modul ∨ Humanitný modul) · β→ = ∧ᵢ βᵢ→ (min) · β° = ∨ᵢ βᵢ° (max)</p>
+      <table class="calc-tbl">
+        <tr><th>Kandidát → ŠP</th><th>β₁→ (STEM)</th><th>β₂→ (Human.)</th><th>β→ = min (rigorózny)</th><th>β₁° (STEM)</th><th>β₂° (Human.)</th><th>β° = max (benevolentný)</th></tr>
+        <tr>
+          <td>Adam → IT</td>
+          <td class="hl">0.8 (dobrý STEM)</td>
+          <td class="bad">0.3 (slabý human.)</td>
+          <td class="bad">min = <strong>0.3</strong> ← slabina ťahá dole!</td>
+          <td class="hl">0.8</td>
+          <td class="bad">0.1</td>
+          <td class="hl">max = <strong>0.8</strong></td>
+        </tr>
+        <tr>
+          <td>Eva → IT</td>
+          <td class="hl">0.6 (priemerný STEM)</td>
+          <td class="hl">0.7 (dobrý human.)</td>
+          <td class="hl">min = <strong>0.6</strong></td>
+          <td class="hl">0.6</td>
+          <td class="hl">0.7</td>
+          <td class="hl">max = <strong>0.7</strong></td>
+        </tr>
+      </table>
+      <p style="color:#bfdbfe;font-size:.82rem;margin-top:.5rem">
+        Adam: benevolentne 0.8 (excelentný STEM stačí), rigorózne len 0.3 (humanitná slabosť ho ťahá dole).<br>
+        Eva: obe miery si blízke (0.6–0.7) — vyvážená kandidátka, rigorózny ju hodnotí vyššie ako Adama.
+      </p>
+    </div>
+  </div>
 </div>
 
 </main><!-- end #main -->
@@ -881,8 +1422,10 @@ function toggleView(secIdx, mode, btn) {
   const btns = btn.parentElement.querySelectorAll('.view-btn');
   btns.forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  if (mode === 'formula') { fv.style.display='block'; ev.style.display='none'; }
-  else { fv.style.display='none'; ev.style.display='block'; }
+  const cv = document.getElementById('cv-'+secIdx);
+  if (mode === 'formula') { fv.style.display='block'; ev.style.display='none'; if(cv) cv.style.display='none'; }
+  else if (mode === 'explain') { fv.style.display='none'; ev.style.display='block'; if(cv) cv.style.display='none'; }
+  else { fv.style.display='none'; ev.style.display='none'; if(cv) cv.style.display='block'; }
   setTimeout(()=>renderMathInElement(document.getElementById('sec-'+secIdx),{
     delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]
   }),50);
